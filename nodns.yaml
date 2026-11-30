@@ -558,14 +558,6 @@ rules:
   - PROCESS-NAME-REGEX,(?i).*nagram.*,➤ Telegram
   - PROCESS-NAME-REGEX,(?i).*nekox.*,➤ Telegram
 
-  # 💬 Discord
-  - AND,((RULE-SET,cloudflare-ips),(NETWORK,udp),(DST-PORT,19200-19500)),💬 Discord
-  - AND,((RULE-SET,cloudflare-ips),(NETWORK,udp),(DST-PORT,50000-50100)),💬 Discord
-  - AND,((RULE-SET,discord_voiceips),(NETWORK,udp),(DST-PORT,50000-50100)),💬 Discord
-  - RULE-SET,discord_domains,💬 Discord
-  - PROCESS-NAME-REGEX,(?i).*discord.*,💬 Discord
-  - PROCESS-NAME-REGEX,(?i).*vesktop.*,💬 Discord
-
   # 🚫 Недоступные сайты
   - RULE-SET,ru-inside,🚫 Недоступные сайты # ITDog списки доменов недоступные из РФ
   - RULE-SET,refilter_domains,🚫 Недоступные сайты # Re:Filter списки доменов недоступные из РФ
