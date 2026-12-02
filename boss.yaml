@@ -136,7 +136,6 @@ dns:
       - https://77.88.8.8/dns-query#▶️ YouTube
       - https://1.1.1.1/dns-query#▶️ YouTube
       - https://8.8.8.8/dns-query#▶️ YouTube
-      - https://94.140.14.14/dns-query#▶️ YouTube
     # DNS для доменов Telegram, DNS запросы будут идти через то, что выбрано в "Telegram"
     rule-set:telegram-domains,additional-telegram-domains:
       - https://1.1.1.1/dns-query#➤ Telegram
@@ -147,7 +146,6 @@ dns:
       - https://77.88.8.8/dns-query#➤ Instagram
       - https://1.1.1.1/dns-query#➤ Instagram
       - https://8.8.8.8/dns-query#➤ Instagram
-      - https://94.140.14.14/dns-query#➤ Instagram
     # DNS для RU сайтов, DNS запросы будут через DNS указанные в direct-nameserver, если конечные ресурсы попадают в DIRECT.
     # Если вы добавите в селектор "⚪🔵🔴 RU сайты" какой-то прокси, то DNS запросы будут идти через указанные тут DNS сервера через этот прокси.
     rule-set:ru-inline,geosite-ru:
