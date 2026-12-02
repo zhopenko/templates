@@ -132,7 +132,7 @@ dns:
       - https://94.140.14.14/dns-query#💬 Discord
     # DNS для доменов Youtube, DNS запросы будут идти через то, что выбрано в "Youtube"
     rule-set:youtube:
-      - system#▶️ YouTube
+      - system
       - https://77.88.8.8/dns-query#▶️ YouTube
       - https://1.1.1.1/dns-query#▶️ YouTube
       - https://8.8.8.8/dns-query#▶️ YouTube
@@ -143,7 +143,7 @@ dns:
       - https://8.8.8.8/dns-query#➤ Telegram
       - https://94.140.14.14/dns-query#➤ Telegram
     rule-set:instagram-domains:
-      - system#➤ Instagram
+      - system
       - https://77.88.8.8/dns-query#➤ Instagram
       - https://1.1.1.1/dns-query#➤ Instagram
       - https://8.8.8.8/dns-query#➤ Instagram
