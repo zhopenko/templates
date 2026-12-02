@@ -89,16 +89,16 @@ dns:
   # Опционально выбираем DNS сервера - меняйте на ваш вкус.
   default-nameserver:
     # DNS для доменов DNS серверов
+    - https://77.88.8.8/dns-query#DIRECT
     - https://1.1.1.1/dns-query#DIRECT
     - https://94.140.14.14/dns-query#DIRECT #Adguard DNS
     - https://8.8.8.8/dns-query#DIRECT
-    - https://77.88.8.8/dns-query#DIRECT
   proxy-server-nameserver:
     # DNS для доменов прокси из раздела proxies
+    - https://77.88.8.8/dns-query#DIRECT
     - https://1.1.1.1/dns-query#🚫 Недоступные сайты
     - https://94.140.14.14/dns-query#DIRECT
     - https://8.8.8.8/dns-query#DIRECT
-    - https://77.88.8.8/dns-query#DIRECT
   direct-nameserver:
     # DNS для сайтов идущих через DIRECT
     - https://77.88.8.8/dns-query#DIRECT # Yandex DNS
@@ -107,6 +107,7 @@ dns:
     - system
   nameserver:
     # Сервер по умолчанию, DNS запросы будут идти через то, что выбрано в "Остальные сайты"
+    - https://77.88.8.8/dns-query#🌍 Остальные сайты
     - https://1.1.1.1/dns-query#🌍 Остальные сайты
     - https://8.8.8.8/dns-query#🌍 Остальные сайты
     - https://94.140.14.14/dns-query#🌍 Остальные сайты
@@ -131,6 +132,7 @@ dns:
       - https://94.140.14.14/dns-query#💬 Discord
     # DNS для доменов Youtube, DNS запросы будут идти через то, что выбрано в "Youtube"
     rule-set:youtube:
+      - https://77.88.8.8/dns-query#▶️ YouTube
       - https://1.1.1.1/dns-query#▶️ YouTube
       - https://8.8.8.8/dns-query#▶️ YouTube
       - https://94.140.14.14/dns-query#▶️ YouTube
@@ -140,9 +142,10 @@ dns:
       - https://8.8.8.8/dns-query#➤ Telegram
       - https://94.140.14.14/dns-query#➤ Telegram
     rule-set:instagram-domains:
-      - https://1.1.1.1/dns-query#➤ Telegram
-      - https://8.8.8.8/dns-query#➤ Telegram
-      - https://94.140.14.14/dns-query#➤ Telegram
+      - https://77.88.8.8/dns-query#➤ Instagram
+      - https://1.1.1.1/dns-query#➤ Instagram
+      - https://8.8.8.8/dns-query#➤ Instagram
+      - https://94.140.14.14/dns-query#➤ Instagram
     # DNS для RU сайтов, DNS запросы будут через DNS указанные в direct-nameserver, если конечные ресурсы попадают в DIRECT.
     # Если вы добавите в селектор "⚪🔵🔴 RU сайты" какой-то прокси, то DNS запросы будут идти через указанные тут DNS сервера через этот прокси.
     rule-set:ru-inline,geosite-ru:
