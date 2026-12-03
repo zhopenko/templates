@@ -99,16 +99,16 @@ dns:
     - https://77.88.8.8/dns-query#DIRECT
   direct-nameserver:
     # DNS для сайтов идущих через DIRECT
-    - tls://77.88.8.8#DIRECT # Google DNS
-    - https://77.88.8.8/dns-query#DIRECT # Yandex DNS
+    - tls://77.88.8.8#DIRECT 
+    - https://77.88.8.8/dns-query#DIRECT
     - 77.88.8.8#DIRECT
     - system
   nameserver:
     # Сервер по умолчанию, DNS запросы будут идти через то, что выбрано в "Остальные сайты"
+    - https://77.88.8.8/dns-query#🌍 Остальные сайты
     - tls://1.1.1.1#🌍 Остальные сайты
     - https://1.1.1.1/dns-query#🌍 Остальные сайты
     - https://9.9.9.9/dns-query#🌍 Остальные сайты
-    - https://77.88.8.8/dns-query#🌍 Остальные сайты
   nameserver-policy:
     # Приватные домены через системный ДНС
     rule-set:geosite-private:
@@ -144,10 +144,10 @@ dns:
       - https://9.9.9.9/dns-query#➤ Telegram
       - https://94.140.14.14/dns-query#➤ Telegram
     rule-set:instagram-domains:
+      - https://77.88.8.8/dns-query#📷 Instagram
       - tls://1.1.1.1#📷 Instagram
       - https://1.1.1.1/dns-query#📷 Instagram
       - https://9.9.9.9/dns-query#📷 Instagram
-      - https://77.88.8.8/dns-query#📷 Instagram
     # DNS для RU сайтов, DNS запросы будут через DNS указанные в direct-nameserver, если конечные ресурсы попадают в DIRECT.
     # Если вы добавите в селектор "⚪🔵🔴 RU сайты" какой-то прокси, то DNS запросы будут идти через указанные тут DNS сервера через этот прокси.
     rule-set:ru-inline,geosite-ru:
