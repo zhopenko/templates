@@ -93,10 +93,10 @@ dns:
     - https://1.1.1.1/dns-query#DIRECT
   proxy-server-nameserver:
     # DNS для доменов прокси из раздела proxies
+    - https://77.88.8.8/dns-query#DIRECT
     - tls://1.1.1.1#DIRECT
     - https://1.1.1.1/dns-query#DIRECT
     - https://9.9.9.9/dns-query#DIRECT
-    - https://77.88.8.8/dns-query#DIRECT
   direct-nameserver:
     # DNS для сайтов идущих через DIRECT
     - tls://77.88.8.8#DIRECT 
@@ -118,12 +118,13 @@ dns:
       - rcode://success
     # DNS для сайтов с файлами правил
     raw.githubusercontent.com,cdn.jsdelivr.net,github.com:
+      - https://77.88.8.8/dns-query#🚫 Недоступные сайты
       - tls://1.1.1.1#🚫 Недоступные сайты
       - https://1.1.1.1/dns-query#🚫 Недоступные сайты
       - https://9.9.9.9/dns-query#🚫 Недоступные сайты
-      - https://94.140.14.14/dns-query#🚫 Недоступные сайты
     # DNS для заблоченных ресурсов, DNS запросы будут идти через то, что выбрано в "Недоступные сайты"
     rule-set:ru-inside,refilter_domains,ru-inline-banned,category-porn,ai,speedtest-net:
+      - https://77.88.8.8/dns-query#🚫 Недоступные сайты
       - tls://1.1.1.1#🚫 Недоступные сайты
       - https://1.1.1.1/dns-query#🚫 Недоступные сайты
       - https://9.9.9.9/dns-query#🚫 Недоступные сайты
@@ -134,6 +135,7 @@ dns:
       - https://94.140.14.14/dns-query#💬 Discord
     # DNS для доменов Youtube, DNS запросы будут идти через то, что выбрано в "Youtube"
     rule-set:youtube:
+      - https://77.88.8.8/dns-query#▶️ YouTube
       - tls://1.1.1.1#▶️ YouTube
       - https://1.1.1.1/dns-query#▶️ YouTube
       - https://9.9.9.9/dns-query#▶️ YouTube
@@ -152,7 +154,7 @@ dns:
     # Если вы добавите в селектор "⚪🔵🔴 RU сайты" какой-то прокси, то DNS запросы будут идти через указанные тут DNS сервера через этот прокси.
     rule-set:ru-inline,geosite-ru:
       - https://77.88.8.8/dns-query#⚪🔵🔴 RU сайты
-      - https://8.8.8.8/dns-query#⚪🔵🔴 RU сайты
+      - https://9.9.9.9/dns-query#⚪🔵🔴 RU сайты
 
 proxies:
   - name: "🇷🇺 Без VPN"
