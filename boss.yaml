@@ -89,13 +89,13 @@ dns:
   # Опционально выбираем DNS сервера - меняйте на ваш вкус.
   default-nameserver:
     # DNS для доменов DNS серверов
-    - 10.10.0.1#DIRECT
+    - 192.168.1.1#DIRECT
     - https://77.88.8.8/dns-query#DIRECT    
     - https://9.9.9.9/dns-query#DIRECT
     - https://1.1.1.1/dns-query#DIRECT
   proxy-server-nameserver:
     # DNS для доменов прокси из раздела proxies
-    - 10.10.0.1#DIRECT
+    - 1192.168.1.1#DIRECT
     - https://9.9.9.9/dns-query#DIRECT
     - https://1.1.1.1/dns-query#DIRECT
     - https://77.88.8.8/dns-query#DIRECT
@@ -106,7 +106,7 @@ dns:
     - system
   nameserver:
     # Сервер по умолчанию, DNS запросы будут идти через то, что выбрано в "Остальные сайты"
-    - 10.10.0.1#🌍 Остальные сайты
+    - 192.168.1.1#🌍 Остальные сайты
     - https://1.1.1.1/dns-query#🌍 Остальные сайты
     - https://77.88.8.8/dns-query#🌍 Остальные сайты
   nameserver-policy:
@@ -118,13 +118,13 @@ dns:
       - rcode://success
     # DNS для сайтов с файлами правил
     raw.githubusercontent.com,cdn.jsdelivr.net,github.com:
-      - 10.10.0.1#🚫 Недоступные сайты
+      - 192.168.1.1#🚫 Недоступные сайты
       - https://9.9.9.9/dns-query#🚫 Недоступные сайты
       - https://1.1.1.1/dns-query#🚫 Недоступные сайты
       - https://77.88.8.8/dns-query#🚫 Недоступные сайты
     # DNS для заблоченных ресурсов, DNS запросы будут идти через то, что выбрано в "Недоступные сайты"
     rule-set:ru-inside,refilter_domains,ru-inline-banned,category-porn,ai,speedtest-net:
-      - 10.10.0.1#🚫 Недоступные сайты
+      - 192.168.1.1#🚫 Недоступные сайты
       - https://1.1.1.1/dns-query#🚫 Недоступные сайты
       - https://77.88.8.8/dns-query#🚫 Недоступные сайты
     # DNS для Discord, DNS запросы будут идти через то, что выбрано в "Discord"
@@ -133,15 +133,15 @@ dns:
       - https://1.1.1.1/dns-query#💬 Discord
     # DNS для доменов Youtube, DNS запросы будут идти через то, что выбрано в "Youtube"
     rule-set:youtube:
-      - 10.10.0.1#▶️ YouTube
+      - 192.168.1.1#▶️ YouTube
     # DNS для доменов Telegram, DNS запросы будут идти через то, что выбрано в "Telegram"
     rule-set:telegram-domains,additional-telegram-domains:
-      - https://1.1.1.1/dns-query#➤ Telegram
       - 10.10.0.1#➤ Telegram
+      - https://1.1.1.1/dns-query#➤ Telegram
       - https://9.9.9.9/dns-query#➤ Telegram
     rule-set:instagram-domains:
-      - https://1.1.1.1/dns-query#📷 Instagram
       - 10.10.0.1#📷 Instagram
+      - https://1.1.1.1/dns-query#📷 Instagram
       - https://77.88.8.8/dns-query#📷 Instagram
     # DNS для RU сайтов, DNS запросы будут через DNS указанные в direct-nameserver, если конечные ресурсы попадают в DIRECT.
     # Если вы добавите в селектор "⚪🔵🔴 RU сайты" какой-то прокси, то DNS запросы будут идти через указанные тут DNS сервера через этот прокси.
