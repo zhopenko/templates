@@ -89,12 +89,14 @@ dns:
   # Опционально выбираем DNS сервера - меняйте на ваш вкус.
   default-nameserver:
     # DNS для доменов DNS серверов
-    - https://77.88.8.8/dns-query#DIRECT    
+    - https://77.88.8.8/dns-query#DIRECT
+    - 192.168.1.1#DIRECT
     - https://9.9.9.9/dns-query#DIRECT
     - https://1.1.1.1/dns-query#DIRECT
   proxy-server-nameserver:
     # DNS для доменов прокси из раздела proxies
     - https://9.9.9.9/dns-query#DIRECT
+    - 192.168.1.1#DIRECT
     - https://1.1.1.1/dns-query#DIRECT
     - https://77.88.8.8/dns-query#DIRECT
   direct-nameserver:
@@ -104,8 +106,9 @@ dns:
     - system
   nameserver:
     # Сервер по умолчанию, DNS запросы будут идти через то, что выбрано в "Остальные сайты"
-    - 192.168.1.1#🌍 Остальные сайты
     - https://1.1.1.1/dns-query#🌍 Остальные сайты
+    - https://9.9.9.9/dns-query#🌍 Остальные сайты
+    - 192.168.1.1#🌍 Остальные сайты
     - https://77.88.8.8/dns-query#🌍 Остальные сайты
   nameserver-policy:
     # Приватные домены через системный ДНС
@@ -116,29 +119,33 @@ dns:
       - rcode://success
     # DNS для сайтов с файлами правил
     raw.githubusercontent.com,cdn.jsdelivr.net,github.com:
-      - https://9.9.9.9/dns-query#🚫 Недоступные сайты
       - https://1.1.1.1/dns-query#🚫 Недоступные сайты
+      - https://9.9.9.9/dns-query#🚫 Недоступные сайты
+      - 192.168.1.1#🚫 Недоступные сайты
       - https://77.88.8.8/dns-query#🚫 Недоступные сайты
     # DNS для заблоченных ресурсов, DNS запросы будут идти через то, что выбрано в "Недоступные сайты"
     rule-set:ru-inside,refilter_domains,ru-inline-banned,category-porn,ai,speedtest-net:
       - https://1.1.1.1/dns-query#🚫 Недоступные сайты
+      - https://9.9.9.9/dns-query#🚫 Недоступные сайты
+      - 192.168.1.1#🚫 Недоступные сайты
       - https://77.88.8.8/dns-query#🚫 Недоступные сайты
-    # DNS для Discord, DNS запросы будут идти через то, что выбрано в "Discord"
-    rule-set:discord_domains:
-      - https://9.9.9.9/dns-query#💬 Discord
-      - https://1.1.1.1/dns-query#💬 Discord
+    # DNS для доменов Youtube, DNS запросы будут идти через то, что выбрано в "Youtube"
+    rule-set:youtube:
+      - 192.168.1.1#▶️ YouTube
     # DNS для доменов Telegram, DNS запросы будут идти через то, что выбрано в "Telegram"
     rule-set:telegram-domains,additional-telegram-domains:
       - https://1.1.1.1/dns-query#➤ Telegram
       - https://9.9.9.9/dns-query#➤ Telegram
+      - 192.168.1.1#➤ Telegram
     rule-set:instagram-domains:
-      - 192.168.1.1#📷 Instagram
       - https://1.1.1.1/dns-query#📷 Instagram
+      - https://9.9.9.9/dns-query#📷 Instagram
+      - 192.168.1.1#📷 Instagram
       - https://77.88.8.8/dns-query#📷 Instagram
     # DNS для RU сайтов, DNS запросы будут через DNS указанные в direct-nameserver, если конечные ресурсы попадают в DIRECT.
     # Если вы добавите в селектор "⚪🔵🔴 RU сайты" какой-то прокси, то DNS запросы будут идти через указанные тут DNS сервера через этот прокси.
     rule-set:ru-inline,geosite-ru:
-      - https://77.88.8.8/dns-query#⚪🔵🔴 RU сайты
+      - https://1.1.1.1/dns-query#⚪🔵🔴 RU сайты
       - https://9.9.9.9/dns-query#⚪🔵🔴 RU сайты
 
 proxies:
@@ -155,13 +162,14 @@ proxy-groups:
     proxies:
       - 🎲 Любой доступный сервер
       - 🇷🇺 Без VPN # Опционально
-
-  - name: 💬 Discord
-    icon: https://cdn.jsdelivr.net/gh/remnawave/templates@main/icons/Discord.png
+      
+  - name: ▶️ YouTube
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
     type: select
     proxies:
       - 🚫 Недоступные сайты
-
+      - 🇷🇺 Без VPN
+      
   - name: ➤ Telegram
     icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Telegram.png
     type: select
@@ -253,14 +261,6 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs
     path: ./rule-sets/geosite-private.mrs
-  discord_domains:
-    type: http
-    proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/discord.mrs
-    path: ./rule-sets/discord_domains.mrs
   speedtest-net:
     type: http
     proxy: 🚫 Недоступные сайты
@@ -269,22 +269,6 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/speedtest.mrs
     path: ./rule-sets/speedtest-net.mrs
-  remote-control:
-    type: http
-    proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-remote-control.mrs
-    path: ./rule-sets/remote-control.mrs
-  discord_voiceips:
-    type: http
-    proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: ipcidr
-    format: mrs
-    url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/other/discord-voice-ip-list.mrs
-    path: ./rule-sets/discord_voiceips.mrs
   refilter_domains:
     type: http
     proxy: 🚫 Недоступные сайты
@@ -293,6 +277,14 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/re-filter/domain-rule.mrs
     path: ./rule-sets/refilter.mrs
+  youtube:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs
+    path: ./rule-sets/youtube.mrs
   telegram-ips:
     type: http
     proxy: 🚫 Недоступные сайты
@@ -521,19 +513,23 @@ rules:
   - RULE-SET,quic,REJECT
 
   # Определялки IP пускаем в прокси, чтобы пользователь видел
-  - DOMAIN,flclashx.app,🚫 Недоступные сайты
-  - DOMAIN,ipwho.is,🚫 Недоступные сайты
-  - DOMAIN,api.myip.com,🚫 Недоступные сайты
-  - DOMAIN,ipapi.co,🚫 Недоступные сайты
-  - DOMAIN,ident.me,🚫 Недоступные сайты
-  - DOMAIN,ip-api.com,🚫 Недоступные сайты
-  - DOMAIN,ipinfo.io,🚫 Недоступные сайты
-  - DOMAIN,api.ip.sb,🚫 Недоступные сайты
-  - DOMAIN,2ip.io,🚫 Недоступные сайты
-  - DOMAIN,2ipcore.com,🚫 Недоступные сайты
+  #- DOMAIN,flclashx.app,🚫 Недоступные сайты
+  #- DOMAIN,ipwho.is,🚫 Недоступные сайты
+  #- DOMAIN,api.myip.com,🚫 Недоступные сайты
+  #- DOMAIN,ipapi.co,🚫 Недоступные сайты
+  #- DOMAIN,ident.me,🚫 Недоступные сайты
+  #- DOMAIN,ip-api.com,🚫 Недоступные сайты
+  #- DOMAIN,ipinfo.io,🚫 Недоступные сайты
+  #- DOMAIN,api.ip.sb,🚫 Недоступные сайты
+  #- DOMAIN,2ip.io,🚫 Недоступные сайты
+  #- DOMAIN,2ipcore.com,🚫 Недоступные сайты
 
   # -----
-
+  
+  # ▶️ YouTube
+  - RULE-SET,youtube,▶️ YouTube
+  - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
+  
   # ➤ Telegram
   - RULE-SET,telegram-ips,➤ Telegram
   - RULE-SET,telegram-domains,➤ Telegram
@@ -548,14 +544,6 @@ rules:
   # 📷 Instagram
   - RULE-SET,instagram-domains,📷 Instagram
   - PROCESS-NAME-REGEX,(?i).*instagram.*,📷 Instagram
-
-  # 💬 Discord
-  - AND,((RULE-SET,cloudflare-ips),(NETWORK,udp),(DST-PORT,19200-19500)),💬 Discord
-  - AND,((RULE-SET,cloudflare-ips),(NETWORK,udp),(DST-PORT,50000-50100)),💬 Discord
-  - AND,((RULE-SET,discord_voiceips),(NETWORK,udp),(DST-PORT,50000-50100)),💬 Discord
-  - RULE-SET,discord_domains,💬 Discord
-  - PROCESS-NAME-REGEX,(?i).*discord.*,💬 Discord
-  - PROCESS-NAME-REGEX,(?i).*vesktop.*,💬 Discord
 
   # 🚫 Недоступные сайты
   - RULE-SET,ru-inside,🚫 Недоступные сайты # ITDog списки доменов недоступные из РФ
