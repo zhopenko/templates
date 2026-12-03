@@ -127,9 +127,6 @@ dns:
     rule-set:discord_domains:
       - https://9.9.9.9/dns-query#💬 Discord
       - https://1.1.1.1/dns-query#💬 Discord
-    # DNS для доменов Youtube, DNS запросы будут идти через то, что выбрано в "Youtube"
-    rule-set:youtube:
-      - 192.168.1.1#▶️ YouTube
     # DNS для доменов Telegram, DNS запросы будут идти через то, что выбрано в "Telegram"
     rule-set:telegram-domains,additional-telegram-domains:
       - https://1.1.1.1/dns-query#➤ Telegram
@@ -158,12 +155,6 @@ proxy-groups:
     proxies:
       - 🎲 Любой доступный сервер
       - 🇷🇺 Без VPN # Опционально
-
-  - name: ▶️ YouTube
-    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
-    type: select
-    proxies:
-      - 🚫 Недоступные сайты
 
   - name: 💬 Discord
     icon: https://cdn.jsdelivr.net/gh/remnawave/templates@main/icons/Discord.png
@@ -302,24 +293,6 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/re-filter/domain-rule.mrs
     path: ./rule-sets/refilter.mrs
-  youtube:
-    type: inline
-    behavior: classical
-    payload:
-      - DOMAIN-WILDCARD,*.youtube.com
-      - DOMAIN-WILDCARD,*.youtu.be
-      - DOMAIN-WILDCARD,*.googleapis.com
-      - DOMAIN-WILDCARD,*.googlevideo.com
-      - DOMAIN-WILDCARD,*.ytimg.com
-      - DOMAIN-WILDCARD,*.yt3.ggpht.com
-      - DOMAIN-WILDCARD,*.yt3.googleusercontent.com
-      - DOMAIN-WILDCARD,*.yt4.ggpht.com
-      - DOMAIN-WILDCARD,*.yt4.googleusercontent.com
-      - DOMAIN-WILDCARD,*.gvt1.com
-      - DOMAIN-WILDCARD,*.gstatic.com
-      - DOMAIN-WILDCARD,*.youtube-ui.l.google.com
-      - DOMAIN-WILDCARD,*.ytimg.l.google.com
-      - DOMAIN-WILDCARD,*.ytstatic.l.google.com
   telegram-ips:
     type: http
     proxy: 🚫 Недоступные сайты
@@ -560,10 +533,6 @@ rules:
   - DOMAIN,2ipcore.com,🚫 Недоступные сайты
 
   # -----
-
-  # ▶️ YouTube
-  - RULE-SET,youtube,▶️ YouTube
-  - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
 
   # ➤ Telegram
   - RULE-SET,telegram-ips,➤ Telegram
