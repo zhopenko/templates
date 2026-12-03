@@ -130,19 +130,17 @@ dns:
       - https://1.1.1.1/dns-query#💬 Discord
     # DNS для доменов Youtube, DNS запросы будут идти через то, что выбрано в "Youtube"
     rule-set:youtube:
-      - https://9.9.9.9/dns-query#▶️ YouTube
+      - 192.168.1.1#▶️ YouTube
       - https://1.1.1.1/dns-query#▶️ YouTube
       - https://77.88.8.8/dns-query#▶️ YouTube
       - tls://1.1.1.1#▶️ YouTube
     # DNS для доменов Telegram, DNS запросы будут идти через то, что выбрано в "Telegram"
     rule-set:telegram-domains,additional-telegram-domains:
+      - 192.168.1.1#➤ Telegram
       - https://9.9.9.9/dns-query#➤ Telegram
-      - tls://1.1.1.1#➤ Telegram
       - https://1.1.1.1/dns-query#➤ Telegram
-      - https://94.140.14.14/dns-query#➤ Telegram
     rule-set:instagram-domains:
       - 192.168.1.1#📷 Instagram
-      - 10.10.0.1#📷 Instagram
       - https://77.88.8.8/dns-query#📷 Instagram
       - https://1.1.1.1/dns-query#📷 Instagram
     # DNS для RU сайтов, DNS запросы будут через DNS указанные в direct-nameserver, если конечные ресурсы попадают в DIRECT.
