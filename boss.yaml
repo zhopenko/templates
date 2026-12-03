@@ -89,9 +89,8 @@ dns:
   # Опционально выбираем DNS сервера - меняйте на ваш вкус.
   default-nameserver:
     # DNS для доменов DNS серверов
-    - tls://77.88.8.8#DIRECT
+    - https://77.88.8.8/dns-query#DIRECT
     - https://1.1.1.1/dns-query#DIRECT
-    - https://94.140.14.14/dns-query#DIRECT #Adguard DNS
   proxy-server-nameserver:
     # DNS для доменов прокси из раздела proxies
     - tls://one.one.one.one#DIRECT
