@@ -359,9 +359,9 @@ rule-providers:
     proxy: 🚫 Недоступные сайты
     interval: 86400
     behavior: domain
-    format: srs
-    url: https://repo.hoaxisr.ru/rulesets/srs/instagram.srs
-    path: ./rule-sets/instagram-domains.srs
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/instagram.mrs
+    path: ./rule-sets/instagram-domains.mrs
   oisd_big:
     type: http
     proxy: 🚫 Недоступные сайты
