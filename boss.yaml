@@ -136,6 +136,7 @@ dns:
       - https://1.1.1.1/dns-query#➤ Telegram
       - https://9.9.9.9/dns-query#➤ Telegram
     rule-set:instagram-domains:
+      - 192.168.1.1#📷 Instagram
       - https://1.1.1.1/dns-query#📷 Instagram
       - https://77.88.8.8/dns-query#📷 Instagram
     # DNS для RU сайтов, DNS запросы будут через DNS указанные в direct-nameserver, если конечные ресурсы попадают в DIRECT.
