@@ -104,7 +104,7 @@ dns:
     - system
   nameserver:
     # Сервер по умолчанию, DNS запросы будут идти через то, что выбрано в "Остальные сайты"
-    - https://9.9.9.9/dns-query#🌍 Остальные сайты
+    - 10.10.0.1#🌍 Остальные сайты
     - https://1.1.1.1/dns-query#🌍 Остальные сайты
     - https://77.88.8.8/dns-query#🌍 Остальные сайты
   nameserver-policy:
@@ -121,7 +121,7 @@ dns:
       - https://77.88.8.8/dns-query#🚫 Недоступные сайты
     # DNS для заблоченных ресурсов, DNS запросы будут идти через то, что выбрано в "Недоступные сайты"
     rule-set:ru-inside,refilter_domains,ru-inline-banned,category-porn,ai,speedtest-net:
-      - https://9.9.9.9/dns-query#🚫 Недоступные сайты
+      - 10.10.0.1#🚫 Недоступные сайты
       - https://1.1.1.1/dns-query#🚫 Недоступные сайты
       - https://77.88.8.8/dns-query#🚫 Недоступные сайты
     # DNS для Discord, DNS запросы будут идти через то, что выбрано в "Discord"
@@ -130,13 +130,10 @@ dns:
       - https://1.1.1.1/dns-query#💬 Discord
     # DNS для доменов Youtube, DNS запросы будут идти через то, что выбрано в "Youtube"
     rule-set:youtube:
-      - 192.168.1.1#▶️ YouTube
-      - https://1.1.1.1/dns-query#▶️ YouTube
-      - https://77.88.8.8/dns-query#▶️ YouTube
-      - tls://1.1.1.1#▶️ YouTube
+      - 10.10.0.1#▶️ YouTube
     # DNS для доменов Telegram, DNS запросы будут идти через то, что выбрано в "Telegram"
     rule-set:telegram-domains,additional-telegram-domains:
-      - 192.168.1.1#➤ Telegram
+      - 10.10.0.1#➤ Telegram
       - https://9.9.9.9/dns-query#➤ Telegram
       - https://1.1.1.1/dns-query#➤ Telegram
     rule-set:instagram-domains:
