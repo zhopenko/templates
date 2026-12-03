@@ -104,7 +104,6 @@ dns:
     - system
   nameserver:
     # Сервер по умолчанию, DNS запросы будут идти через то, что выбрано в "Остальные сайты"
-    - 10.10.0.1#🌍 Остальные сайты
     - https://1.1.1.1/dns-query#🌍 Остальные сайты
     - https://77.88.8.8/dns-query#🌍 Остальные сайты
   nameserver-policy:
@@ -121,6 +120,7 @@ dns:
       - https://77.88.8.8/dns-query#🚫 Недоступные сайты
     # DNS для заблоченных ресурсов, DNS запросы будут идти через то, что выбрано в "Недоступные сайты"
     rule-set:ru-inside,refilter_domains,ru-inline-banned,category-porn,ai,speedtest-net:
+      - 10.10.0.1#🚫 Недоступные сайты
       - https://1.1.1.1/dns-query#🚫 Недоступные сайты
       - https://77.88.8.8/dns-query#🚫 Недоступные сайты
     # DNS для Discord, DNS запросы будут идти через то, что выбрано в "Discord"
