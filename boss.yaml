@@ -89,7 +89,6 @@ dns:
   # Опционально выбираем DNS сервера - меняйте на ваш вкус.
   default-nameserver:
     # DNS для доменов DNS серверов
-    - 192.168.1.1#DIRECT
     - https://77.88.8.8/dns-query#DIRECT    
     - https://9.9.9.9/dns-query#DIRECT
     - https://1.1.1.1/dns-query#DIRECT
