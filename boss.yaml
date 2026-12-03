@@ -89,11 +89,13 @@ dns:
   # Опционально выбираем DNS сервера - меняйте на ваш вкус.
   default-nameserver:
     # DNS для доменов DNS серверов
+    - 10.10.0.1#DIRECT
     - https://77.88.8.8/dns-query#DIRECT    
     - https://9.9.9.9/dns-query#DIRECT
     - https://1.1.1.1/dns-query#DIRECT
   proxy-server-nameserver:
     # DNS для доменов прокси из раздела proxies
+    - 10.10.0.1#DIRECT
     - https://9.9.9.9/dns-query#DIRECT
     - https://1.1.1.1/dns-query#DIRECT
     - https://77.88.8.8/dns-query#DIRECT
@@ -104,6 +106,7 @@ dns:
     - system
   nameserver:
     # Сервер по умолчанию, DNS запросы будут идти через то, что выбрано в "Остальные сайты"
+    - 10.10.0.1#🌍 Остальные сайты
     - https://1.1.1.1/dns-query#🌍 Остальные сайты
     - https://77.88.8.8/dns-query#🌍 Остальные сайты
   nameserver-policy:
@@ -115,6 +118,7 @@ dns:
       - rcode://success
     # DNS для сайтов с файлами правил
     raw.githubusercontent.com,cdn.jsdelivr.net,github.com:
+      - 10.10.0.1#🚫 Недоступные сайты
       - https://9.9.9.9/dns-query#🚫 Недоступные сайты
       - https://1.1.1.1/dns-query#🚫 Недоступные сайты
       - https://77.88.8.8/dns-query#🚫 Недоступные сайты
