@@ -159,9 +159,9 @@ proxy-groups:
   - name: ▶️ YouTube
     icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
     type: select
-    exclude-filter: "FI|DE"
+    #exclude-filter: "FI|DE"
     proxies:
-      - "chucha.netcraze.link"
+      #- "chucha.netcraze.link"
       - 🇷🇺 Без VPN
       
   - name: ➤ Telegram
