@@ -527,11 +527,11 @@ rules:
   #- DOMAIN,2ip.io,🚫 Недоступные сайты
   #- DOMAIN,2ipcore.com,🚫 Недоступные сайты
 
+  # -----
+  
   # ▶️ YouTube
   - RULE-SET,youtube,▶️ YouTube
   - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
-
-  # -----
   
   # ➤ Telegram
   - RULE-SET,telegram-ips,➤ Telegram
