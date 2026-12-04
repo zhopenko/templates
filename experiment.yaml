@@ -57,6 +57,8 @@ dns:
   fake-ip-range: 198.18.0.1/16
   fake-ip-filter:
     - rule-set:geosite-private
+    - rule-set:youtube
+    - PROCESS-NAME-REGEX,(?i).*youtube.*
     - "*.lan"
     - "*.msftncsi.com"
     - "stun.*.*.*"
@@ -128,7 +130,6 @@ dns:
     rule-set:youtube:
       - https://1.1.1.1/dns-query#▶️ YouTube
       - https://9.9.9.9/dns-query#▶️ YouTube
-      - 192.168.1.1#▶️ YouTube
     # DNS для доменов Telegram, DNS запросы будут идти через то, что выбрано в "Telegram"
     rule-set:telegram-domains,additional-telegram-domains:
       - https://1.1.1.1/dns-query#➤ Telegram
@@ -490,10 +491,6 @@ rules:
   # DNS HIJACK
   - DST-PORT,53,DNS-OUT
 
-  # ▶️ YouTube
-  - RULE-SET,youtube,▶️ YouTube
-  - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
-
   # Локальную сеть в директ
   - RULE-SET,geoip-private,DIRECT,no-resolve
   - RULE-SET,geosite-private,DIRECT
@@ -534,6 +531,10 @@ rules:
   #- DOMAIN,2ipcore.com,🚫 Недоступные сайты
 
   # -----
+  
+  # ▶️ YouTube
+  - RULE-SET,youtube,▶️ YouTube
+  - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
   
   # ➤ Telegram
   - RULE-SET,telegram-ips,➤ Telegram
