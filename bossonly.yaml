@@ -57,6 +57,7 @@ dns:
   fake-ip-range: 198.18.0.1/16
   fake-ip-filter:
     - rule-set:geosite-private
+    - rule-set:youtube
     - "*.lan"
     - "*.msftncsi.com"
     - "stun.*.*.*"
