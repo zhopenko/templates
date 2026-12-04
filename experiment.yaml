@@ -111,9 +111,6 @@ dns:
     # Приватные домены через системный ДНС
     rule-set:geosite-private:
       - system
-    # DNS для доменов Youtube, DNS запросы будут идти через то, что выбрано в "Youtube"
-    rule-set:youtube:
-      - 192.168.1.1#▶️ YouTube
     # Блокировка рекламы (опционально)
     rule-set:oisd_big:
       - rcode://success
@@ -127,6 +124,9 @@ dns:
       - https://1.1.1.1/dns-query#🚫 Недоступные сайты
       - https://9.9.9.9/dns-query#🚫 Недоступные сайты
       - https://77.88.8.8/dns-query#🚫 Недоступные сайты
+    # DNS для доменов Youtube, DNS запросы будут идти через то, что выбрано в "Youtube"
+    rule-set:youtube:
+      - 192.168.1.1#▶️ YouTube
     # DNS для доменов Telegram, DNS запросы будут идти через то, что выбрано в "Telegram"
     rule-set:telegram-domains,additional-telegram-domains:
       - https://1.1.1.1/dns-query#➤ Telegram
@@ -158,8 +158,8 @@ proxy-groups:
       
   - name: ▶️ YouTube
     icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
-    #type: select
-    #exclude-filter: "FI|DE"
+    type: select
+    exclude-filter: "FI|DE"
     proxies:
       - "chucha.netcraze.link"
       - 🇷🇺 Без VPN
@@ -201,6 +201,12 @@ proxy-groups:
     proxies:
       - 🚫 Недоступные сайты
 
+  - name: local-network
+    type: select
+    hidden: true
+    proxies:
+      - "chucha.netcraze.link"
+
   - name: 🎲 Любой доступный сервер
     type: fallback
     # Если не хотим, чтобы включались определённые сервера в селектор, их можно убрать из него с помощью exclude-filter
@@ -215,14 +221,6 @@ proxy-groups:
     lazy: true
 
 rule-providers:
-  youtube:
-    type: http
-    proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs
-    path: ./rule-sets/youtube.mrs
   geosite-ru:
     type: http
     proxy: 🚫 Недоступные сайты
@@ -279,6 +277,14 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/re-filter/domain-rule.mrs
     path: ./rule-sets/refilter.mrs
+  youtube:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs
+    path: ./rule-sets/youtube.mrs
   telegram-ips:
     type: http
     proxy: 🚫 Недоступные сайты
@@ -476,16 +482,19 @@ rule-providers:
       - AND,((NETWORK,udp),(DST-PORT,443))
 
 rules:
+  #local-network
+  - IP-CIDR,192.168.1.24/16,local-network,no-resolve
+  
   # DNS HIJACK
   - DST-PORT,53,DNS-OUT
-
-  # ▶️ YouTube
-  - RULE-SET,youtube,▶️ YouTube
-  - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
 
   # Локальную сеть в директ
   - RULE-SET,geoip-private,DIRECT,no-resolve
   - RULE-SET,geosite-private,DIRECT
+
+  # ▶️ YouTube
+  - RULE-SET,youtube,▶️ YouTube
+  - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
 
   # ВПН и всякие Anydesk, Rustdesk, Teamviewer в директ (опционально)
   - PROCESS-NAME-REGEX,(?i).*tailscale.*,DIRECT
