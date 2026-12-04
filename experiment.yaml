@@ -515,10 +515,6 @@ rules:
   # Делаем REJECT QUIC
   - RULE-SET,quic,REJECT
 
-    # ▶️ YouTube
-  - RULE-SET,youtube,▶️ YouTube
-  - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
-
   # Определялки IP пускаем в прокси, чтобы пользователь видел
   #- DOMAIN,flclashx.app,🚫 Недоступные сайты
   #- DOMAIN,ipwho.is,🚫 Недоступные сайты
@@ -530,6 +526,10 @@ rules:
   #- DOMAIN,api.ip.sb,🚫 Недоступные сайты
   #- DOMAIN,2ip.io,🚫 Недоступные сайты
   #- DOMAIN,2ipcore.com,🚫 Недоступные сайты
+
+  # ▶️ YouTube
+  - RULE-SET,youtube,▶️ YouTube
+  - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
 
   # -----
   
