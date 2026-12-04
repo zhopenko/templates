@@ -58,7 +58,6 @@ dns:
   fake-ip-filter:
     - rule-set:geosite-private
     - rule-set:youtube
-    - PROCESS-NAME-REGEX,(?i).*youtube.*
     - "*.lan"
     - "*.msftncsi.com"
     - "stun.*.*.*"
