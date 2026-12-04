@@ -111,6 +111,9 @@ dns:
     # Приватные домены через системный ДНС
     rule-set:geosite-private:
       - system
+    # DNS для доменов Youtube, DNS запросы будут идти через то, что выбрано в "Youtube"
+    rule-set:youtube:
+      - 192.168.1.1#▶️ YouTube
     # Блокировка рекламы (опционально)
     rule-set:oisd_big:
       - rcode://success
@@ -124,9 +127,6 @@ dns:
       - https://1.1.1.1/dns-query#🚫 Недоступные сайты
       - https://9.9.9.9/dns-query#🚫 Недоступные сайты
       - https://77.88.8.8/dns-query#🚫 Недоступные сайты
-    # DNS для доменов Youtube, DNS запросы будут идти через то, что выбрано в "Youtube"
-    rule-set:youtube:
-      - 192.168.1.1#▶️ YouTube
     # DNS для доменов Telegram, DNS запросы будут идти через то, что выбрано в "Telegram"
     rule-set:telegram-domains,additional-telegram-domains:
       - https://1.1.1.1/dns-query#➤ Telegram
@@ -215,6 +215,14 @@ proxy-groups:
     lazy: true
 
 rule-providers:
+  youtube:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs
+    path: ./rule-sets/youtube.mrs
   geosite-ru:
     type: http
     proxy: 🚫 Недоступные сайты
@@ -271,14 +279,6 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/re-filter/domain-rule.mrs
     path: ./rule-sets/refilter.mrs
-  youtube:
-    type: http
-    proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs
-    path: ./rule-sets/youtube.mrs
   telegram-ips:
     type: http
     proxy: 🚫 Недоступные сайты
