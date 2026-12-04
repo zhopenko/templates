@@ -533,7 +533,7 @@ rules:
   
   # ▶️ YouTube
   - RULE-SET,youtube,▶️ YouTube
-  - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
+  #- PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
   
   # ➤ Telegram
   - RULE-SET,telegram-ips,➤ Telegram
