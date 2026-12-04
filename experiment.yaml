@@ -492,10 +492,6 @@ rules:
   - RULE-SET,geoip-private,DIRECT,no-resolve
   - RULE-SET,geosite-private,DIRECT
 
-  # ▶️ YouTube
-  - RULE-SET,youtube,▶️ YouTube
-  - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
-
   # ВПН и всякие Anydesk, Rustdesk, Teamviewer в директ (опционально)
   - PROCESS-NAME-REGEX,(?i).*tailscale.*,DIRECT
   - PROCESS-NAME-REGEX,(?i).*wireguard.*,DIRECT
@@ -518,6 +514,10 @@ rules:
 
   # Делаем REJECT QUIC
   - RULE-SET,quic,REJECT
+
+    # ▶️ YouTube
+  - RULE-SET,youtube,▶️ YouTube
+  - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
 
   # Определялки IP пускаем в прокси, чтобы пользователь видел
   #- DOMAIN,flclashx.app,🚫 Недоступные сайты
