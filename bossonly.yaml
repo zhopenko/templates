@@ -127,7 +127,7 @@ dns:
       - https://77.88.8.8/dns-query#🚫 Недоступные сайты
     # DNS для доменов Youtube, DNS запросы будут идти через то, что выбрано в "Youtube"
     rule-set:youtube:
-      - 192.168.1.1#▶️ YouTube
+      - system
     # DNS для доменов Telegram, DNS запросы будут идти через то, что выбрано в "Telegram"
     rule-set:telegram-domains,additional-telegram-domains:
       - https://1.1.1.1/dns-query#➤ Telegram
