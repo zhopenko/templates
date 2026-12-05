@@ -126,8 +126,12 @@ dns:
       - https://9.9.9.9/dns-query#🚫 Недоступные сайты
       - https://77.88.8.8/dns-query#🚫 Недоступные сайты
     # DNS для доменов Youtube, DNS запросы будут идти через то, что выбрано в "Youtube"
+    rule-set:youtube-short:
+      - 192.168.1.1#▶️ YouTube (short)
     rule-set:youtube:
-      - 192.168.1.1#▶️ YouTube
+      - https://8.8.8.8/dns-query#▶️ YouTube
+      - https://1.1.1.1/dns-query#▶️ YouTube
+      - https://9.9.9.9/dns-query#▶️ YouTube
     # DNS для доменов Telegram, DNS запросы будут идти через то, что выбрано в "Telegram"
     rule-set:telegram-domains,additional-telegram-domains:
       - https://1.1.1.1/dns-query#➤ Telegram
@@ -157,7 +161,7 @@ proxy-groups:
       - 🎲 Любой доступный сервер
       - 🇷🇺 Без VPN # Опционально
       
-  - name: ▶️ YouTube
+  - name: ▶️ YouTube (short)
     icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
     type: select
     #exclude-filter: "FI|DE"
@@ -165,6 +169,13 @@ proxy-groups:
       include-proxies: false # Опционально, если поставить true, прокси будут включены в эту группу
     proxies:
       - chucha.netcraze.link
+
+  - name: ▶️ YouTube
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
+    type: select
+    proxies:
+      - 🚫 Недоступные сайты
+      - 🇷🇺 Без VPN
       
   - name: ➤ Telegram
     icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Telegram.png
@@ -215,6 +226,12 @@ proxy-groups:
     interval: 300
     hidden: true
     lazy: true
+
+  - name: local-network
+    type: select
+    hidden: true
+    proxies:
+      - chucha.netcraze.link
 
 rule-providers:
   geosite-ru:
@@ -273,6 +290,24 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/re-filter/domain-rule.mrs
     path: ./rule-sets/refilter.mrs
+  youtube-short:
+    type: inline
+    payload:
+      - DOMAIN-SUFFIX,youtube.com
+      - DOMAIN-SUFFIX,youtu.be
+      - DOMAIN-SUFFIX,googleapis.com
+      - DOMAIN-SUFFIX, googlevideo.com
+      - DOMAIN-SUFFIX,ytimg.com
+      - DOMAIN-SUFFIX,yt3.ggpht.com
+      - DOMAIN-SUFFIX,yt3.googleusercontent.com
+      - DOMAIN-SUFFIX,yt4.ggpht.com
+      - DOMAIN-SUFFIX,yt4.googleusercontent.com
+      - DOMAIN-SUFFIX,gvt1.com
+      - DOMAIN-SUFFIX,gstatic.com
+      - DOMAIN-SUFFIX,youtube-ui.l.google.com
+      - DOMAIN-SUFFIX,ytimg.l.google.com
+      - DOMAIN-SUFFIX,ytstatic.l.google.com
+    behavior: classical
   youtube:
     type: http
     proxy: 🚫 Недоступные сайты
@@ -481,13 +516,16 @@ rules:
   # DNS HIJACK
   - DST-PORT,53,DNS-OUT
 
+  # ▶️ YouTube (short)
+  - RULE-SET,youtube,▶️ YouTube (short)
+  
   # ▶️ YouTube
   - RULE-SET,youtube,▶️ YouTube
   - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
 
-  # Локальную сеть в директ
-  - RULE-SET,geoip-private,DIRECT,no-resolve
-  - RULE-SET,geosite-private,DIRECT
+  # Локальную сеть в wg
+  - RULE-SET,geoip-private,local-network,no-resolve
+  - RULE-SET,geosite-private,local-network
 
   # ВПН и всякие Anydesk, Rustdesk, Teamviewer в директ (опционально)
   - PROCESS-NAME-REGEX,(?i).*tailscale.*,DIRECT
