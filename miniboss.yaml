@@ -127,13 +127,13 @@ dns:
       - https://9.9.9.9/dns-query#🚫 Недоступные сайты
       - https://77.88.8.8/dns-query#🚫 Недоступные сайты
     # DNS для доменов Youtube, DNS запросы будут идти через то, что выбрано в "Youtube"
-    #rule-set:youtube-short:
-     # - 192.168.1.1#▶️ YouTube (short)
-    rule-set:youtube:
-      - 192.168.1.1#▶️ YouTube
-      - https://8.8.8.8/dns-query#▶️ YouTube
-      - https://1.1.1.1/dns-query#▶️ YouTube
-      - https://9.9.9.9/dns-query#▶️ YouTube
+    rule-set:youtube-short:
+      - 192.168.1.1#▶️ YouTube (short)
+    #rule-set:youtube:
+     # - 192.168.1.1#▶️ YouTube
+     # - https://8.8.8.8/dns-query#▶️ YouTube
+     # - https://1.1.1.1/dns-query#▶️ YouTube
+     # - https://9.9.9.9/dns-query#▶️ YouTube
     # DNS для доменов Telegram, DNS запросы будут идти через то, что выбрано в "Telegram"
     rule-set:telegram-domains,additional-telegram-domains:
       - https://1.1.1.1/dns-query#➤ Telegram
@@ -164,21 +164,21 @@ proxy-groups:
       - 🎲 Любой доступный сервер
       - 🇷🇺 Без VPN # Опционально
       
-  #- name: ▶️ YouTube (short)
-   # icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
-   # type: select
-    #exclude-filter: "FI|DE"
-   # remnawave: # Кастомное поле используемое только в Remnawave
-    #  include-proxies: false # Опционально, если поставить true, прокси будут включены в эту группу
-    #proxies:
-    #  - chucha.netcraze.link
-
-  - name: ▶️ YouTube
+  - name: ▶️ YouTube (short)
     icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
     type: select
+    #exclude-filter: "FI|DE"
+    remnawave: # Кастомное поле используемое только в Remnawave
+      include-proxies: false # Опционально, если поставить true, прокси будут включены в эту группу
     proxies:
-      - 🚫 Недоступные сайты
-      - 🇷🇺 Без VPN
+      - chucha.netcraze.link
+
+  #- name: ▶️ YouTube
+   # icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
+   # type: select
+   # proxies:
+   #   - 🚫 Недоступные сайты
+   #   - 🇷🇺 Без VPN
       
   - name: ➤ Telegram
     icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Telegram.png
@@ -524,11 +524,11 @@ rules:
   - RULE-SET,geosite-private,local-network
 
   # ▶️ YouTube (short)
-  #- RULE-SET,youtube-short,▶️ YouTube (short)
-  - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
+  - RULE-SET,youtube-short,▶️ YouTube (short)
+  - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube (short)
 
   # ▶️ YouTube
-  - RULE-SET,youtube,▶️ YouTube
+  #- RULE-SET,youtube,▶️ YouTube
 
   # ВПН и всякие Anydesk, Rustdesk, Teamviewer в директ (опционально)
   - PROCESS-NAME-REGEX,(?i).*tailscale.*,DIRECT
