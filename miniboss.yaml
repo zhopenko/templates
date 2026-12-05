@@ -130,6 +130,7 @@ dns:
     #rule-set:youtube-short:
      # - 192.168.1.1#▶️ YouTube (short)
     rule-set:youtube:
+      - 192.168.1.1#▶️ YouTube
       - https://8.8.8.8/dns-query#▶️ YouTube
       - https://1.1.1.1/dns-query#▶️ YouTube
       - https://9.9.9.9/dns-query#▶️ YouTube
