@@ -56,6 +56,7 @@ dns:
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
   fake-ip-filter:
+    - rule-set:youtube
     - rule-set:geosite-private
     - "*.lan"
     - "*.msftncsi.com"
@@ -158,10 +159,12 @@ proxy-groups:
       
   - name: ▶️ YouTube
     icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
-    #type: relay
+    type: select
     #exclude-filter: "FI|DE"
-    dialer-proxy:
-      - "chucha.netcraze.link"
+    remnawave: # Кастомное поле используемое только в Remnawave
+      include-proxies: false # Опционально, если поставить true, прокси будут включены в эту группу
+    proxies:
+      - chucha.netcraze.link
       
   - name: ➤ Telegram
     icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Telegram.png
