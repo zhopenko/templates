@@ -95,6 +95,7 @@ dns:
     - https://9.9.9.9/dns-query#DIRECT
   proxy-server-nameserver:
     # DNS для доменов прокси из раздела proxies
+    - 192.168.1.1#DIRECT
     - https://77.88.8.8/dns-query#DIRECT
     - https://1.1.1.1/dns-query#DIRECT    
     - https://9.9.9.9/dns-query#DIRECT
@@ -105,6 +106,7 @@ dns:
     - system
   nameserver:
     # Сервер по умолчанию, DNS запросы будут идти через то, что выбрано в "Остальные сайты"
+    - 192.168.1.1#DIRECT
     - https://77.88.8.8/dns-query#🌍 Остальные сайты
     - https://1.1.1.1/dns-query#🌍 Остальные сайты
     - https://9.9.9.9/dns-query#🌍 Остальные сайты
