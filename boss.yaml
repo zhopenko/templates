@@ -523,10 +523,10 @@ rules:
 
   # ▶️ YouTube (short)
   - RULE-SET,youtube-short,▶️ YouTube (short)
-  
+  - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube (short)
+
   # ▶️ YouTube
   - RULE-SET,youtube,▶️ YouTube
-  - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
 
   # ВПН и всякие Anydesk, Rustdesk, Teamviewer в директ (опционально)
   - PROCESS-NAME-REGEX,(?i).*tailscale.*,DIRECT
@@ -578,7 +578,7 @@ rules:
 
   # 📷 Instagram
   - RULE-SET,instagram-domains,📷 Instagram
-  #- PROCESS-NAME-REGEX,(?i).*instagram.*,📷 Instagram
+  - PROCESS-NAME-REGEX,(?i).*instagram.*,📷 Instagram
 
   # 🚫 Недоступные сайты
   - RULE-SET,ru-inside,🚫 Недоступные сайты # ITDog списки доменов недоступные из РФ
