@@ -56,7 +56,7 @@ dns:
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
   fake-ip-filter:
-    - rule-set:youtube
+    - rule-set:youtube-short
     - rule-set:geosite-private
     - "*.lan"
     - "*.msftncsi.com"
@@ -517,7 +517,7 @@ rules:
   - DST-PORT,53,DNS-OUT
 
   # ▶️ YouTube (short)
-  - RULE-SET,youtube,▶️ YouTube (short)
+  - RULE-SET,youtube-short,▶️ YouTube (short)
   
   # ▶️ YouTube
   - RULE-SET,youtube,▶️ YouTube
