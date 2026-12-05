@@ -531,7 +531,7 @@ rules:
   - DOMAIN,ytimg.l.google.com,▶️ YouTube
 
   # Делаем REJECT QUIC
-  - RULE-SET,quic,REJECT
+  #- RULE-SET,quic,REJECT
 
   # Определялки IP пускаем в прокси, чтобы пользователь видел
   #- DOMAIN,flclashx.app,🚫 Недоступные сайты
