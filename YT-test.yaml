@@ -96,12 +96,6 @@ dns:
     - 77.88.8.8#DIRECT
     - system
   nameserver-policy:
-    # Приватные домены через системный ДНС
-    rule-set:geosite-private:
-      - system
-    # Блокировка рекламы (опционально)
-    rule-set:oisd_big:
-      - rcode://success
     # DNS для сайтов с файлами правил
     raw.githubusercontent.com,cdn.jsdelivr.net,github.com:
       - https://1.1.1.1/dns-query#🚫 Недоступные сайты
@@ -154,7 +148,7 @@ proxy-groups:
     lazy: true
 
 rule-providers:
-    youtube:
+  youtube:
     behavior: classical
     type: inline
     payload:
