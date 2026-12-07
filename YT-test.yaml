@@ -117,7 +117,7 @@ dns:
     # DNS для доменов Youtube, DNS запросы будут идти через то, что выбрано в "Youtube"
     rule-set:youtube:
       - https://1.1.1.1/dns-query#▶️ YouTube
-      - https://9.9.9.9/dns-query#▶️ YouTube
+      - https://77.88.8.8/dns-query#▶️ YouTube
     # DNS для доменов Telegram, DNS запросы будут идти через то, что выбрано в "Telegram"
     rule-set:telegram-domains,additional-telegram-domains:
       - https://1.1.1.1/dns-query#➤ Telegram
@@ -258,13 +258,23 @@ rule-providers:
     url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/re-filter/domain-rule.mrs
     path: ./rule-sets/refilter.mrs
   youtube:
-    type: http
-    proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs
-    path: ./rule-sets/youtube.mrs
+    type: inline
+    payload:
+      - DOMAIN-SUFFIX,youtube.com
+      - DOMAIN-SUFFIX,youtu.be
+      - DOMAIN-SUFFIX,googleapis.com
+      - DOMAIN-SUFFIX, googlevideo.com
+      - DOMAIN-SUFFIX,ytimg.com
+      - DOMAIN-SUFFIX,yt3.ggpht.com
+      - DOMAIN-SUFFIX,yt3.googleusercontent.com
+      - DOMAIN-SUFFIX,yt4.ggpht.com
+      - DOMAIN-SUFFIX,yt4.googleusercontent.com
+      - DOMAIN-SUFFIX,gvt1.com
+      - DOMAIN-SUFFIX,gstatic.com
+      - DOMAIN-SUFFIX,youtube-ui.l.google.com
+      - DOMAIN-SUFFIX,ytimg.l.google.com
+      - DOMAIN-SUFFIX,ytstatic.l.google.com
+    behavior: classical
   telegram-ips:
     type: http
     proxy: 🚫 Недоступные сайты
