@@ -468,6 +468,10 @@ rules:
   # DNS HIJACK
   - DST-PORT,53,DNS-OUT
 
+  # ▶️ YouTube
+  - RULE-SET,youtube,▶️ YouTube
+  - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
+
   # Локальную сеть в директ
   - RULE-SET,geoip-private,DIRECT,no-resolve
   - RULE-SET,geosite-private,DIRECT
@@ -508,10 +512,6 @@ rules:
   - DOMAIN,2ipcore.com,🚫 Недоступные сайты
 
   # -----
-
-  # ▶️ YouTube
-  - RULE-SET,youtube,▶️ YouTube
-  - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
 
   # ➤ Telegram
   - RULE-SET,telegram-ips,➤ Telegram
