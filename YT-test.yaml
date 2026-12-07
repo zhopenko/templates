@@ -118,7 +118,7 @@ dns:
     # DNS для доменов Youtube, DNS запросы будут идти через то, что выбрано в "Youtube"
     rule-set:youtube:
       - https://1.1.1.1/dns-query#▶️ YouTube
-      - https://77.88.8.8/dns-query#▶️ YouTube
+      - https://9.9.9.9/dns-query#▶️ YouTube
     # DNS для доменов Telegram, DNS запросы будут идти через то, что выбрано в "Telegram"
     rule-set:telegram-domains,additional-telegram-domains:
       - https://1.1.1.1/dns-query#➤ Telegram
