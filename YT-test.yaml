@@ -232,38 +232,6 @@ rule-providers:
     url: https://raw.githubusercontent.com/Davoyan/mihomo-rule-sets/main/domains/additional-telegram-domains.yaml
     path: ./rule-sets/additional-telegram-domains.yaml
   # --------конец списка сервисы------------
-  # --------локальная сеть------------------
-  geosite-private:
-    type: http
-    proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs
-    path: ./rule-sets/geosite-private.mrs
-  geoip-private:
-    type: inline
-    behavior: classical
-    payload:
-      - IP-CIDR,0.0.0.0/8
-      - IP-CIDR,10.0.0.0/8
-      - IP-CIDR,100.64.0.0/10
-      - IP-CIDR,127.0.0.0/8
-      - IP-CIDR,169.254.0.0/16
-      - IP-CIDR,172.16.0.0/12
-      - IP-CIDR,192.0.0.0/24
-      - IP-CIDR,192.0.2.0/24
-      - IP-CIDR,192.88.99.0/24
-      - IP-CIDR,192.168.0.0/16
-      - IP-CIDR,198.18.0.0/15
-      - IP-CIDR,198.51.100.0/24
-      - IP-CIDR,203.0.113.0/24
-      - IP-CIDR,224.0.0.0/3
-      - IP-CIDR,::/127
-      - IP-CIDR,fc00::/7
-      - IP-CIDR,fe80::/10
-      - IP-CIDR,ff00::/8
-  # -----конец списка локальная сеть---------
   quic:
     type: inline
     behavior: classical
@@ -277,10 +245,6 @@ rules:
   # ▶️ YouTube
   - RULE-SET,youtube,▶️ YouTube
   - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
-
-  # Локальную сеть в директ
-  - RULE-SET,geoip-private,DIRECT,no-resolve
-  - RULE-SET,geosite-private,DIRECT
 
   # Делаем REJECT QUIC
   - RULE-SET,quic,REJECT
