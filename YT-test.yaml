@@ -101,20 +101,23 @@ dns:
     - https://1.1.1.1/dns-query#🌍 Остальные сайты
     - https://9.9.9.9/dns-query#🌍 Остальные сайты
   nameserver-policy:
+    # DNS для сайтов с файлами правил
+    raw.githubusercontent.com,cdn.jsdelivr.net,github.com:
+      - https://1.1.1.1/dns-query#🚫 Недоступные сайты
+      - https://9.9.9.9/dns-query#🚫 Недоступные сайты
+    # ------приватные домены, реклама------
     # Приватные домены через системный ДНС
     rule-set:geosite-private:
       - system
     # Блокировка рекламы (опционально)
     rule-set:oisd_big:
       - rcode://success
-    # DNS для сайтов с файлами правил
-    raw.githubusercontent.com,cdn.jsdelivr.net,github.com:
-      - https://1.1.1.1/dns-query#🚫 Недоступные сайты
-      - https://9.9.9.9/dns-query#🚫 Недоступные сайты
+    # --------------------------------------
     # DNS для заблоченных ресурсов, DNS запросы будут идти через то, что выбрано в "Недоступные сайты"
     rule-set:ru-inside,refilter_domains,ru-inline-banned,category-porn,ai,speedtest-net:
       - https://1.1.1.1/dns-query#🚫 Недоступные сайты # Cloudflare DNS
       - https://9.9.9.9/dns-query#🚫 Недоступные сайты
+    # --------DNS для приложений-----------
     # DNS для доменов Youtube, DNS запросы будут идти через то, что выбрано в "Youtube"
     rule-set:youtube:
       - https://1.1.1.1/dns-query#▶️ YouTube
@@ -125,6 +128,7 @@ dns:
       - https://9.9.9.9/dns-query#➤ Telegram
     # DNS для RU сайтов, DNS запросы будут через DNS указанные в direct-nameserver, если конечные ресурсы попадают в DIRECT.
     # Если вы добавите в селектор "⚪🔵🔴 RU сайты" какой-то прокси, то DNS запросы будут идти через указанные тут DNS сервера через этот прокси.
+    # ----------DNS для РУ-ресурсов----------
     rule-set:ru-inline,geosite-ru:
       - https://77.88.8.8/dns-query#⚪🔵🔴 RU сайты
       - https://8.8.8.8/dns-query#⚪🔵🔴 RU сайты
@@ -194,6 +198,7 @@ proxy-groups:
     lazy: true
 
 rule-providers:
+  # ---------РУ-сайты в директ-------------
   geosite-ru:
     type: http
     proxy: 🚫 Недоступные сайты
@@ -202,6 +207,71 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/Davoyan/mihomo-rule-sets/main/rules/category-ru.mrs
     path: ./rule-sets/geosite-ru.mrs
+  geoip-for-ru:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/Davoyan/mihomo-rule-sets/main/ip-for-ru/lists/ips-for-ru.mrs
+    path: ./rule-sets/geoip-for-ru.mrs
+  ru-inline:
+    type: inline
+    payload:
+      - DOMAIN-SUFFIX,2ip.ru
+      - DOMAIN-SUFFIX,yastatic.net
+      - DOMAIN-SUFFIX,yandex.net
+      - DOMAIN-SUFFIX,yandex.kz
+      - DOMAIN-SUFFIX,yandex.com
+      - DOMAIN-SUFFIX,yadi.sk
+      - DOMAIN-SUFFIX,mycdn.me
+      - DOMAIN-SUFFIX,jivosite.com
+      - DOMAIN-SUFFIX,vk.com
+      - DOMAIN-SUFFIX,avira.com
+      - DOMAIN-SUFFIX,ru
+      - DOMAIN-SUFFIX,su
+      - DOMAIN-SUFFIX,by
+      - DOMAIN-SUFFIX,ru.com
+      - DOMAIN-SUFFIX,ru.net
+      - DOMAIN-SUFFIX,kudago.com
+      - DOMAIN-SUFFIX,kinescope.io
+      - DOMAIN-SUFFIX,redheadsound.studio
+      - DOMAIN-SUFFIX,plplayer.online
+      - DOMAIN-SUFFIX,lomont.site
+      - DOMAIN-SUFFIX,remanga.org
+      - DOMAIN-SUFFIX,shopstory.live
+      - DOMAIN-KEYWORD,avito
+      - DOMAIN-KEYWORD,miradres
+      - DOMAIN-KEYWORD,premier
+      - DOMAIN-KEYWORD,shutterstock
+      - DOMAIN-KEYWORD,2gis
+      - DOMAIN-KEYWORD,diginetica
+      - DOMAIN-KEYWORD,kinescopecdn
+      - DOMAIN-KEYWORD,researchgate
+      - DOMAIN-KEYWORD,springer
+      - DOMAIN-KEYWORD,nextcloud
+      - DOMAIN-KEYWORD,kaspersky
+      - DOMAIN-KEYWORD,stepik
+      - DOMAIN-KEYWORD,likee
+      - DOMAIN-KEYWORD,yappy
+      - DOMAIN-KEYWORD,pikabu
+      - DOMAIN-KEYWORD,okko
+      - DOMAIN-KEYWORD,wink
+      - DOMAIN-KEYWORD,kion
+      - DOMAIN-KEYWORD,ozon
+      - DOMAIN-KEYWORD,wildberries
+      - DOMAIN-KEYWORD,aliexpress
+    behavior: classical
+  ru-apps:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/other/ru-app-list.yaml
+    path: ./rule-sets/ru-apps.yaml
+  # -----конец списка РУ-сайты в директ------
+  # -----------сервисы-----------------------
   ai:
     type: http
     proxy: 🚫 Недоступные сайты
@@ -218,46 +288,6 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-porn.mrs
     path: ./rule-sets/category-porn.mrs
-  geoip-for-ru:
-    type: http
-    proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: ipcidr
-    format: mrs
-    url: https://raw.githubusercontent.com/Davoyan/mihomo-rule-sets/main/ip-for-ru/lists/ips-for-ru.mrs
-    path: ./rule-sets/geoip-for-ru.mrs
-  geosite-private:
-    type: http
-    proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs
-    path: ./rule-sets/geosite-private.mrs
-  speedtest-net:
-    type: http
-    proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/speedtest.mrs
-    path: ./rule-sets/speedtest-net.mrs
-  remote-control:
-    type: http
-    proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-remote-control.mrs
-    path: ./rule-sets/remote-control.mrs
-  refilter_domains:
-    type: http
-    proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/re-filter/domain-rule.mrs
-    path: ./rule-sets/refilter.mrs
   youtube:
     type: inline
     payload:
@@ -308,59 +338,16 @@ rule-providers:
     format: yaml
     url: https://raw.githubusercontent.com/Davoyan/mihomo-rule-sets/main/domains/additional-telegram-domains.yaml
     path: ./rule-sets/additional-telegram-domains.yaml
-  oisd_big:
+  # --------конец списка сервисы------------
+  # --------локальная сеть------------------
+  geosite-private:
     type: http
     proxy: 🚫 Недоступные сайты
     interval: 86400
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/oisd/big.mrs
-    path: ./rule-sets/oisd_big.mrs
-  torrent-trackers:
-    type: http
-    proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/other/torrent-trackers.mrs
-    path: ./rule-sets/torrent-trackers.mrs
-  torrent-clients:
-    type: http
-    proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/other/torrent-clients.yaml
-    path: ./rule-sets/torrent-clients.yaml
-  ru-apps:
-    type: http
-    proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/other/ru-app-list.yaml
-    path: ./rule-sets/ru-apps.yaml
-  ru-inside:
-    type: http
-    proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: classical
-    format: text
-    url: https://raw.githubusercontent.com/itdoginfo/allow-domains/main/Russia/inside-clashx.lst
-    path: ./rule-sets/ru-inside.lst
-  cloudflare-ips:
-    type: http
-    proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: ipcidr
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cloudflare.mrs
-    path: ./rule-sets/cloudflare-ips.mrs
-  inline-blocked-ips:
-    type: inline
-    payload:
-      - IP-CIDR,172.232.25.131/32 #IP для чата Warframe (Пример)
-    behavior: classical
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs
+    path: ./rule-sets/geosite-private.mrs
   geoip-private:
     type: inline
     behavior: classical
@@ -383,6 +370,50 @@ rule-providers:
       - IP-CIDR,fc00::/7
       - IP-CIDR,fe80::/10
       - IP-CIDR,ff00::/8
+  # -----конец списка локальная сеть---------
+  # ----speedtest, remote control, блокировка рекламы-----------
+  speedtest-net:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/speedtest.mrs
+    path: ./rule-sets/speedtest-net.mrs
+  remote-control:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-remote-control.mrs
+    path: ./rule-sets/remote-control.mrs
+  oisd_big:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/oisd/big.mrs
+    path: ./rule-sets/oisd_big.mrs
+  # ----конец списка speedtest и remote control--
+  # ----блокировка РКН---------------------------
+  refilter_domains:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/re-filter/domain-rule.mrs
+    path: ./rule-sets/refilter.mrs
+  ru-inside:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/itdoginfo/allow-domains/main/Russia/inside-clashx.lst
+    path: ./rule-sets/ru-inside.lst
   ru-inline-banned:
     type: inline
     payload:
@@ -411,53 +442,40 @@ rule-providers:
       - DOMAIN-KEYWORD,ikianime
       - DOMAIN-KEYWORD,anilibria
     behavior: classical
-  ru-inline:
+  inline-blocked-ips:
     type: inline
     payload:
-      - DOMAIN-SUFFIX,2ip.ru
-      - DOMAIN-SUFFIX,yastatic.net
-      - DOMAIN-SUFFIX,yandex.net
-      - DOMAIN-SUFFIX,yandex.kz
-      - DOMAIN-SUFFIX,yandex.com
-      - DOMAIN-SUFFIX,yadi.sk
-      - DOMAIN-SUFFIX,mycdn.me
-      - DOMAIN-SUFFIX,jivosite.com
-      - DOMAIN-SUFFIX,vk.com
-      - DOMAIN-SUFFIX,avira.com
-      - DOMAIN-SUFFIX,ru
-      - DOMAIN-SUFFIX,su
-      - DOMAIN-SUFFIX,by
-      - DOMAIN-SUFFIX,ru.com
-      - DOMAIN-SUFFIX,ru.net
-      - DOMAIN-SUFFIX,kudago.com
-      - DOMAIN-SUFFIX,kinescope.io
-      - DOMAIN-SUFFIX,redheadsound.studio
-      - DOMAIN-SUFFIX,plplayer.online
-      - DOMAIN-SUFFIX,lomont.site
-      - DOMAIN-SUFFIX,remanga.org
-      - DOMAIN-SUFFIX,shopstory.live
-      - DOMAIN-KEYWORD,avito
-      - DOMAIN-KEYWORD,miradres
-      - DOMAIN-KEYWORD,premier
-      - DOMAIN-KEYWORD,shutterstock
-      - DOMAIN-KEYWORD,2gis
-      - DOMAIN-KEYWORD,diginetica
-      - DOMAIN-KEYWORD,kinescopecdn
-      - DOMAIN-KEYWORD,researchgate
-      - DOMAIN-KEYWORD,springer
-      - DOMAIN-KEYWORD,nextcloud
-      - DOMAIN-KEYWORD,kaspersky
-      - DOMAIN-KEYWORD,stepik
-      - DOMAIN-KEYWORD,likee
-      - DOMAIN-KEYWORD,yappy
-      - DOMAIN-KEYWORD,pikabu
-      - DOMAIN-KEYWORD,okko
-      - DOMAIN-KEYWORD,wink
-      - DOMAIN-KEYWORD,kion
-      - DOMAIN-KEYWORD,ozon
-      - DOMAIN-KEYWORD,wildberries
-      - DOMAIN-KEYWORD,aliexpress
+      - IP-CIDR,172.232.25.131/32 #IP для чата Warframe (Пример)
     behavior: classical
+  # ----конец списка блокировка РКН--------------
+  # ----торренты---------------------------------
+  torrent-trackers:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/other/torrent-trackers.mrs
+    path: ./rule-sets/torrent-trackers.mrs
+  torrent-clients:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/other/torrent-clients.yaml
+    path: ./rule-sets/torrent-clients.yaml
+  # ----конец списка торренты-------------------
+  # ----хз что это------------------------------
+  cloudflare-ips:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cloudflare.mrs
+    path: ./rule-sets/cloudflare-ips.mrs
+  # ----конец списка хз что это------------------
   quic:
     type: inline
     behavior: classical
