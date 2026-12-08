@@ -285,18 +285,6 @@ rules:
   # Делаем REJECT QUIC
   - RULE-SET,quic,REJECT
 
-  # Определялки IP пускаем в прокси, чтобы пользователь видел
-  - DOMAIN,flclashx.app,🚫 Недоступные сайты
-  - DOMAIN,ipwho.is,🚫 Недоступные сайты
-  - DOMAIN,api.myip.com,🚫 Недоступные сайты
-  - DOMAIN,ipapi.co,🚫 Недоступные сайты
-  - DOMAIN,ident.me,🚫 Недоступные сайты
-  - DOMAIN,ip-api.com,🚫 Недоступные сайты
-  - DOMAIN,ipinfo.io,🚫 Недоступные сайты
-  - DOMAIN,api.ip.sb,🚫 Недоступные сайты
-  - DOMAIN,2ip.io,🚫 Недоступные сайты
-  - DOMAIN,2ipcore.com,🚫 Недоступные сайты
-
   # -----
 
   # ➤ Telegram
