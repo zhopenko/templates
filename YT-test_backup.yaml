@@ -493,8 +493,8 @@ rules:
   - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
 
   # Локальную сеть в директ
-  - RULE-SET,geoip-private,DIRECT,no-resolve
-  - RULE-SET,geosite-private,DIRECT
+  #- RULE-SET,geoip-private,DIRECT,no-resolve
+  #- RULE-SET,geosite-private,DIRECT
 
   # ВПН и всякие Anydesk, Rustdesk, Teamviewer в директ (опционально)
   - PROCESS-NAME-REGEX,(?i).*tailscale.*,DIRECT
