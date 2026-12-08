@@ -247,7 +247,7 @@ rules:
   - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
 
   # Делаем REJECT QUIC
-  - RULE-SET,quic,REJECT
+  #- RULE-SET,quic,REJECT
 
   # -----
 
