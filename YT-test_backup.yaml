@@ -53,6 +53,7 @@ dns:
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
   fake-ip-filter:
+    - rule-set:youtube
     - rule-set:geosite-private
     - "*.lan"
     - "*.msftncsi.com"
@@ -485,13 +486,13 @@ rule-providers:
       - AND,((NETWORK,udp),(DST-PORT,443))
 
 rules:
-  # DNS HIJACK
-  - DST-PORT,53,DNS-OUT
-
   # ▶️ YouTube
   - RULE-SET,youtube,▶️ YouTube
   - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
 
+  # DNS HIJACK
+  - DST-PORT,53,DNS-OUT
+  
   # Локальную сеть в директ
   #- RULE-SET,geoip-private,DIRECT,no-resolve
   #- RULE-SET,geosite-private,DIRECT
