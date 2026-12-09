@@ -44,12 +44,6 @@ dns:
     rule-set:ru-inside,refilter_domains,ru-inline-banned,category-porn,ai,speedtest-net:
       - https://1.1.1.1/dns-query#🚫 Недоступные сайты # Cloudflare DNS
       - https://9.9.9.9/dns-query#🚫 Недоступные сайты
-    # DNS для RU сайтов, DNS запросы будут через DNS указанные в direct-nameserver, если конечные ресурсы попадают в DIRECT.
-    # Если вы добавите в селектор "⚪🔵🔴 RU сайты" какой-то прокси, то DNS запросы будут идти через указанные тут DNS сервера через этот прокси.
-    # ----------DNS для РУ-ресурсов----------
-    rule-set:ru-inline,geosite-ru:
-      - https://77.88.8.8/dns-query#⚪🔵🔴 RU сайты
-      - https://8.8.8.8/dns-query#⚪🔵🔴 RU сайты
 
 rule-providers:
   # -----------сервисы-----------------------
