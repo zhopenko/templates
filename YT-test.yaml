@@ -133,6 +133,7 @@ proxy-groups:
   - name: ▶️ YouTube
     icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
     type: select
+    filter: "netcraze.link"
     proxies:
       - 🚫 Недоступные сайты
 
