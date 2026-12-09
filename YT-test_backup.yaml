@@ -494,8 +494,8 @@ rules:
   - DST-PORT,53,DNS-OUT
   
   # Локальную сеть в директ
-  #- RULE-SET,geoip-private,DIRECT,no-resolve
-  #- RULE-SET,geosite-private,DIRECT
+  - RULE-SET,geoip-private,DIRECT,no-resolve
+  - RULE-SET,geosite-private,DIRECT
 
   # ВПН и всякие Anydesk, Rustdesk, Teamviewer в директ (опционально)
   - PROCESS-NAME-REGEX,(?i).*tailscale.*,DIRECT
@@ -518,7 +518,7 @@ rules:
   - RULE-SET,ru-apps,⚪🔵🔴 RU сайты
 
   # Делаем REJECT QUIC
-  #- RULE-SET,quic,REJECT
+  - RULE-SET,quic,REJECT
 
   # Определялки IP пускаем в прокси, чтобы пользователь видел
   - DOMAIN,flclashx.app,🚫 Недоступные сайты
