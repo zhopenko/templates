@@ -486,9 +486,6 @@ rule-providers:
       - AND,((NETWORK,udp),(DST-PORT,443))
 
 rules:
-  # ▶️ YouTube
-  - RULE-SET,youtube,▶️ YouTube
-  - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
 
   # DNS HIJACK
   - DST-PORT,53,DNS-OUT
@@ -516,6 +513,10 @@ rules:
 
   # Списки РУ приложений от Legiz
   - RULE-SET,ru-apps,⚪🔵🔴 RU сайты
+
+  # ▶️ YouTube
+  - RULE-SET,youtube,▶️ YouTube
+  - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
 
   # Делаем REJECT QUIC
   - RULE-SET,quic,REJECT
