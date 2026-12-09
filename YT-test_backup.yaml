@@ -470,14 +470,14 @@ rule-providers:
     path: ./rule-sets/torrent-clients.yaml
   # ----конец списка торренты-------------------
   # ----хз что это------------------------------
-  cloudflare-ips:
-    type: http
-    proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: ipcidr
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cloudflare.mrs
-    path: ./rule-sets/cloudflare-ips.mrs
+  #cloudflare-ips:
+    #type: http
+    #proxy: 🚫 Недоступные сайты
+    #interval: 86400
+    #behavior: ipcidr
+    #format: mrs
+    #url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cloudflare.mrs
+    #path: ./rule-sets/cloudflare-ips.mrs
   # ----конец списка хз что это------------------
   quic:
     type: inline
