@@ -53,6 +53,7 @@ dns:
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
   fake-ip-filter:
+    - rule-set:geosite-private
     - "*.lan"
     - "*.msftncsi.com"
     - "stun.*.*.*"
@@ -105,6 +106,14 @@ dns:
     raw.githubusercontent.com,cdn.jsdelivr.net,github.com:
       - https://1.1.1.1/dns-query#🚫 Недоступные сайты
       - https://9.9.9.9/dns-query#🚫 Недоступные сайты
+    # ------приватные домены, реклама------
+    # Приватные домены через системный ДНС
+    rule-set:geosite-private:
+      - system
+    # Блокировка рекламы (опционально)
+    rule-set:oisd_big:
+      - rcode://success
+    # --------------------------------------
     # DNS для доменов Youtube, DNS запросы будут идти через то, что выбрано в "Youtube"
     rule-set:youtube:
       - 192.168.1.1#▶️ YouTube
@@ -231,6 +240,48 @@ rule-providers:
     url: https://raw.githubusercontent.com/Davoyan/mihomo-rule-sets/main/domains/additional-telegram-domains.yaml
     path: ./rule-sets/additional-telegram-domains.yaml
   # --------конец списка сервисы------------
+  # --------локальная сеть------------------
+  geosite-private:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs
+    path: ./rule-sets/geosite-private.mrs
+  geoip-private:
+    type: inline
+    behavior: classical
+    payload:
+      - IP-CIDR,0.0.0.0/8
+      - IP-CIDR,10.0.0.0/8
+      - IP-CIDR,100.64.0.0/10
+      - IP-CIDR,127.0.0.0/8
+      - IP-CIDR,169.254.0.0/16
+      - IP-CIDR,172.16.0.0/12
+      - IP-CIDR,192.0.0.0/24
+      - IP-CIDR,192.0.2.0/24
+      - IP-CIDR,192.88.99.0/24
+      - IP-CIDR,192.168.0.0/16
+      - IP-CIDR,198.18.0.0/15
+      - IP-CIDR,198.51.100.0/24
+      - IP-CIDR,203.0.113.0/24
+      - IP-CIDR,224.0.0.0/3
+      - IP-CIDR,::/127
+      - IP-CIDR,fc00::/7
+      - IP-CIDR,fe80::/10
+      - IP-CIDR,ff00::/8
+  # -----конец списка локальная сеть---------
+  # -----блокировка рекламы----------------
+  oisd_big:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/oisd/big.mrs
+    path: ./rule-sets/oisd_big.mrs
+  # -----конец списка блокировка рекламы------
   quic:
     type: inline
     behavior: classical
@@ -240,6 +291,13 @@ rule-providers:
 rules:
   # DNS HIJACK
   - DST-PORT,53,DNS-OUT
+
+  # Локальную сеть в директ
+  - RULE-SET,geoip-private,DIRECT,no-resolve
+  - RULE-SET,geosite-private,DIRECT
+
+  # Блокировка рекламы (опционально)
+  - RULE-SET,oisd_big,REJECT # Списки скомпилированные Legiz
 
   # ▶️ YouTube
   - RULE-SET,youtube,▶️ YouTube
