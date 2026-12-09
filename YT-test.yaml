@@ -123,6 +123,10 @@ dns:
     rule-set:telegram-domains,additional-telegram-domains:
       - https://1.1.1.1/dns-query#➤ Telegram
       - https://9.9.9.9/dns-query#➤ Telegram
+    # ----------DNS для РУ-ресурсов----------
+    rule-set:ru-inline,geosite-ru:
+      - https://77.88.8.8/dns-query#⚪🔵🔴 RU сайты
+      - https://8.8.8.8/dns-query#⚪🔵🔴 RU сайты
       
 proxies:
   - name: "🇷🇺 Без VPN"
@@ -208,6 +212,8 @@ rule-providers:
   ru-inline:
     type: inline
     payload:
+      - DOMAIN-SUFFIX,icloud.com
+      - DOMAIN-SUFFIX,google.com
       - DOMAIN-SUFFIX,2ip.ru
       - DOMAIN-SUFFIX,yastatic.net
       - DOMAIN-SUFFIX,yandex.net
