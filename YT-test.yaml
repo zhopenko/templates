@@ -430,6 +430,24 @@ rule-providers:
     url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/other/torrent-clients.yaml
     path: ./rule-sets/torrent-clients.yaml
   # ----конец списка торренты-------------------
+  # ----speedtest, remote control-----------
+  speedtest-net:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/speedtest.mrs
+    path: ./rule-sets/speedtest-net.mrs
+  remote-control:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-remote-control.mrs
+    path: ./rule-sets/remote-control.mrs
+  # ----конец списка speedtest, remote control--
   quic:
     type: inline
     behavior: classical
@@ -450,6 +468,15 @@ rules:
   # ▶️ YouTube
   - RULE-SET,youtube,▶️ YouTube
   - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
+
+  # ВПН и всякие Anydesk, Rustdesk, Teamviewer в директ (опционально)
+  - PROCESS-NAME-REGEX,(?i).*tailscale.*,DIRECT
+  - PROCESS-NAME-REGEX,(?i).*wireguard.*,DIRECT
+  - PROCESS-NAME-REGEX,(?i).*netbird.*,DIRECT
+  - PROCESS-NAME-REGEX,(?i).*anydesk.*,DIRECT
+  - PROCESS-NAME-REGEX,(?i).*rustdesk.*,DIRECT
+  - PROCESS-NAME-REGEX,(?i).*teamviewer.*,DIRECT
+  - RULE-SET,remote-control,DIRECT
 
   # Отправляем торренты в DIRECT (опционально)
   - RULE-SET,torrent-clients,DIRECT
@@ -497,6 +524,7 @@ rules:
   # 🚫 Недоступные сайты
   - RULE-SET,category-porn,🚫 Недоступные сайты # Опционально
   - RULE-SET,ai,🚫 Недоступные сайты # Нейросети
+  - RULE-SET,speedtest-net,🚫 Недоступные сайты # speedtest.net
 
   # 🌍 Остальные сайты
   - MATCH,🌍 Остальные сайты
