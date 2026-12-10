@@ -479,9 +479,9 @@ rules:
   #- RULE-SET,remote-control,DIRECT
 
   # Отправляем торренты в DIRECT (опционально)
-  - RULE-SET,torrent-clients,DIRECT
-  - RULE-SET,torrent-trackers,DIRECT
-  - PROCESS-NAME-REGEX,(?i).*torrent.*,DIRECT
+  #- RULE-SET,torrent-clients,DIRECT
+  #- RULE-SET,torrent-trackers,DIRECT
+  #- PROCESS-NAME-REGEX,(?i).*torrent.*,DIRECT
 
   # Списки РУ приложений от Legiz
   - RULE-SET,ru-apps,⚪🔵🔴 RU сайты
@@ -522,8 +522,8 @@ rules:
   - RULE-SET,geoip-for-ru,⚪🔵🔴 RU сайты
 
   # 🚫 Недоступные сайты
-  - RULE-SET,category-porn,🚫 Недоступные сайты # Опционально
-  - RULE-SET,ai,🚫 Недоступные сайты # Нейросети
+  #- RULE-SET,category-porn,🚫 Недоступные сайты # Опционально
+  #- RULE-SET,ai,🚫 Недоступные сайты # Нейросети
   #- RULE-SET,speedtest-net,🚫 Недоступные сайты # speedtest.net
 
   # 🌍 Остальные сайты
