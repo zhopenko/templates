@@ -524,7 +524,7 @@ rules:
   # 🚫 Недоступные сайты
   - RULE-SET,category-porn,🚫 Недоступные сайты # Опционально
   - RULE-SET,ai,🚫 Недоступные сайты # Нейросети
-  - RULE-SET,speedtest-net,🚫 Недоступные сайты # speedtest.net
+  #- RULE-SET,speedtest-net,🚫 Недоступные сайты # speedtest.net
 
   # 🌍 Остальные сайты
   - MATCH,🌍 Остальные сайты
