@@ -470,13 +470,13 @@ rules:
   - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
 
   # ВПН и всякие Anydesk, Rustdesk, Teamviewer в директ (опционально)
-  - PROCESS-NAME-REGEX,(?i).*tailscale.*,DIRECT
-  - PROCESS-NAME-REGEX,(?i).*wireguard.*,DIRECT
-  - PROCESS-NAME-REGEX,(?i).*netbird.*,DIRECT
-  - PROCESS-NAME-REGEX,(?i).*anydesk.*,DIRECT
-  - PROCESS-NAME-REGEX,(?i).*rustdesk.*,DIRECT
-  - PROCESS-NAME-REGEX,(?i).*teamviewer.*,DIRECT
-  - RULE-SET,remote-control,DIRECT
+  #- PROCESS-NAME-REGEX,(?i).*tailscale.*,DIRECT
+  #- PROCESS-NAME-REGEX,(?i).*wireguard.*,DIRECT
+  #- PROCESS-NAME-REGEX,(?i).*netbird.*,DIRECT
+  #- PROCESS-NAME-REGEX,(?i).*anydesk.*,DIRECT
+  #- PROCESS-NAME-REGEX,(?i).*rustdesk.*,DIRECT
+  #- PROCESS-NAME-REGEX,(?i).*teamviewer.*,DIRECT
+  #- RULE-SET,remote-control,DIRECT
 
   # Отправляем торренты в DIRECT (опционально)
   - RULE-SET,torrent-clients,DIRECT
