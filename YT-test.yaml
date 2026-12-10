@@ -353,6 +353,22 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/instagram.mrs
     path: ./rule-sets/instagram-domains.mrs
+  ai:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs
+    path: ./rule-sets/ai.mrs
+  category-porn:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-porn.mrs
+    path: ./rule-sets/category-porn.mrs
   # --------конец списка сервисы------------
   # --------локальная сеть------------------
   geosite-private:
@@ -396,6 +412,24 @@ rule-providers:
     url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/oisd/big.mrs
     path: ./rule-sets/oisd_big.mrs
   # -----конец списка блокировка рекламы------
+  # ----торренты---------------------------------
+  torrent-trackers:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/other/torrent-trackers.mrs
+    path: ./rule-sets/torrent-trackers.mrs
+  torrent-clients:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/other/torrent-clients.yaml
+    path: ./rule-sets/torrent-clients.yaml
+  # ----конец списка торренты-------------------
   quic:
     type: inline
     behavior: classical
@@ -416,6 +450,11 @@ rules:
   # ▶️ YouTube
   - RULE-SET,youtube,▶️ YouTube
   - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
+
+  # Отправляем торренты в DIRECT (опционально)
+  - RULE-SET,torrent-clients,DIRECT
+  - RULE-SET,torrent-trackers,DIRECT
+  - PROCESS-NAME-REGEX,(?i).*torrent.*,DIRECT
 
   # Списки РУ приложений от Legiz
   - RULE-SET,ru-apps,⚪🔵🔴 RU сайты
@@ -454,6 +493,10 @@ rules:
   # geo-ip-for-ru (https://github.com/Davoyan/mihomo-rule-sets/tree/main/ip-for-ru/lists)
   # Подробнее о том, из чего формируются списки, читайте в readme https://github.com/Davoyan/mihomo-rule-sets
   - RULE-SET,geoip-for-ru,⚪🔵🔴 RU сайты
+
+  # 🚫 Недоступные сайты
+  - RULE-SET,category-porn,🚫 Недоступные сайты # Опционально
+  - RULE-SET,ai,🚫 Недоступные сайты # Нейросети
 
   # 🌍 Остальные сайты
   - MATCH,🌍 Остальные сайты
