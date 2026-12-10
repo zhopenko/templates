@@ -46,24 +46,6 @@ dns:
       - https://9.9.9.9/dns-query#🚫 Недоступные сайты
 
 rule-providers:
-  # -----------сервисы-----------------------
-  ai:
-    type: http
-    proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs
-    path: ./rule-sets/ai.mrs
-  category-porn:
-    type: http
-    proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-porn.mrs
-    path: ./rule-sets/category-porn.mrs
-  # --------конец списка сервисы------------
   # ----speedtest, remote control, блокировка рекламы-----------
   speedtest-net:
     type: http
@@ -133,24 +115,6 @@ rule-providers:
       - IP-CIDR,172.232.25.131/32 #IP для чата Warframe (Пример)
     behavior: classical
   # ----конец списка блокировка РКН--------------
-  # ----торренты---------------------------------
-  torrent-trackers:
-    type: http
-    proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/other/torrent-trackers.mrs
-    path: ./rule-sets/torrent-trackers.mrs
-  torrent-clients:
-    type: http
-    proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/other/torrent-clients.yaml
-    path: ./rule-sets/torrent-clients.yaml
-  # ----конец списка торренты-------------------
   # ----хз что это------------------------------
   cloudflare-ips:
     type: http
@@ -178,12 +142,6 @@ rules:
   #- PROCESS-NAME-REGEX,(?i).*teamviewer.*,DIRECT
   #- RULE-SET,remote-control,DIRECT
 
-
-  # Отправляем торренты в DIRECT (опционально)
-  - RULE-SET,torrent-clients,DIRECT
-  - RULE-SET,torrent-trackers,DIRECT
-  - PROCESS-NAME-REGEX,(?i).*torrent.*,DIRECT
-
   # Делаем REJECT QUIC
   - RULE-SET,quic,REJECT
 
@@ -206,8 +164,6 @@ rules:
   - RULE-SET,refilter_domains,🚫 Недоступные сайты # Re:Filter списки доменов недоступные из РФ
   - RULE-SET,ru-inline-banned,🚫 Недоступные сайты # Домены набитые вручную (смотрите выше)
   - RULE-SET,inline-blocked-ips,🚫 Недоступные сайты # IP набитые вручную (смотрите выше)
-  - RULE-SET,category-porn,🚫 Недоступные сайты # Опционально
-  - RULE-SET,ai,🚫 Недоступные сайты # Нейросети
   - RULE-SET,speedtest-net,🚫 Недоступные сайты # speedtest.net
 
   # 🌍 Остальные сайты
