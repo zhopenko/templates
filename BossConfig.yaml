@@ -482,7 +482,7 @@ rules:
   - DST-PORT,53,DNS-OUT
 
   # Локальную сеть в директ
-  - IP-CIDR,192,168.1.0/24,▶️ YouTube,no-resolve # локалка роутера через WG
+  - IP-CIDR,192.168.1.0/24,▶️ YouTube,no-resolve # локалка роутера через WG
   - RULE-SET,geoip-private,DIRECT,no-resolve
   - RULE-SET,geosite-private,DIRECT
 
