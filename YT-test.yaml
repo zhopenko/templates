@@ -211,6 +211,28 @@ proxy-groups:
     lazy: true
 
 rule-providers:
+  # ----блокировка РКН---------------------------
+  refilter_domains:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/re-filter/domain-rule.mrs
+    path: ./rule-sets/refilter.mrs
+  ru-inside:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/itdoginfo/allow-domains/main/Russia/inside-clashx.lst
+    path: ./rule-sets/ru-inside.lst
+  ru-inline-banned:
+    type: inline
+    payload:
+      - DOMAIN-SUFFIX,4pda.to
+    behavior: classical
   # ---------РУ-сайты в директ-------------
   geosite-ru:
     type: http
@@ -525,6 +547,9 @@ rules:
   - RULE-SET,category-porn,🚫 Недоступные сайты # Опционально
   - RULE-SET,ai,🚫 Недоступные сайты # Нейросети
   - RULE-SET,speedtest-net,🚫 Недоступные сайты # speedtest.net
+  - RULE-SET,ru-inside,🚫 Недоступные сайты # ITDog списки доменов недоступные из РФ
+  - RULE-SET,refilter_domains,🚫 Недоступные сайты # Re:Filter списки доменов недоступные из РФ
+  - RULE-SET,ru-inline-banned,🚫 Недоступные сайты # Домены набитые вручную (смотрите выше)
 
   # 🌍 Остальные сайты
   - MATCH,🌍 Остальные сайты
