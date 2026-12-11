@@ -349,6 +349,8 @@ rule-providers:
   ru-inline:
     type: inline
     payload:
+      - DOMAIN-SUFFIX,google.com
+      - DOMAIN-SUFFIX,icloud.com
       - DOMAIN-SUFFIX,2ip.ru
       - DOMAIN-SUFFIX,yastatic.net
       - DOMAIN-SUFFIX,yandex.net
