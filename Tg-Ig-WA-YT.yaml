@@ -316,14 +316,6 @@ rule-providers:
     format: text
     url: https://raw.githubusercontent.com/itdoginfo/allow-domains/main/Russia/inside-clashx.lst
     path: ./rule-sets/ru-inside.lst
-  cloudflare-ips:
-    type: http
-    proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: ipcidr
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cloudflare.mrs
-    path: ./rule-sets/cloudflare-ips.mrs
   geoip-private:
     type: inline
     behavior: classical
