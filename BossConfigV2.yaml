@@ -523,7 +523,7 @@ rules:
   - DOMAIN-SUFFIX,join.digtp.com,▶️ YouTube #IVA ЦТиП через WG
 
   # Делаем REJECT QUIC
-  #- RULE-SET,quic,REJECT
+  - RULE-SET,quic,REJECT
 
   # -----
 
