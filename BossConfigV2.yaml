@@ -506,6 +506,11 @@ rules:
   # Списки РУ приложений от Legiz
   - RULE-SET,ru-apps,⚪🔵🔴 RU сайты
 
+  # Делаем REJECT QUIC
+  - RULE-SET,quic,REJECT
+
+  # -----
+
   # ⚪🔵🔴 RU сайты
   - RULE-SET,ru-inline,⚪🔵🔴 RU сайты # Списки набитые вручную (смотрите выше в rule-providers)
 
@@ -521,11 +526,6 @@ rules:
   - RULE-SET,youtube,▶️ YouTube
   - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
   - DOMAIN-SUFFIX,join.digtp.com,▶️ YouTube #IVA ЦТиП через WG
-
-  # Делаем REJECT QUIC
-  - RULE-SET,quic,REJECT
-
-  # -----
 
   # ➤ Telegram
   - RULE-SET,telegram-ips,➤ Telegram
