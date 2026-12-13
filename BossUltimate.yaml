@@ -488,10 +488,6 @@ rules:
   # Блокировка рекламы (опционально)
   - RULE-SET,oisd_big,REJECT # Списки скомпилированные Legiz
 
-  # ▶️ YouTube
-  - RULE-SET,youtube,▶️ YouTube
-  - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
-
   # ВПН и всякие Anydesk, Rustdesk, Teamviewer в директ (опционально)
   - PROCESS-NAME-REGEX,(?i).*tailscale.*,DIRECT
   - PROCESS-NAME-REGEX,(?i).*wireguard.*,DIRECT
@@ -510,9 +506,23 @@ rules:
   - RULE-SET,ru-apps,⚪🔵🔴 RU сайты
 
   # Делаем REJECT QUIC
-  #- RULE-SET,quic,REJECT
+  - RULE-SET,quic,REJECT
 
   # -----
+  # ⚪🔵🔴 RU сайты
+  - RULE-SET,ru-inline,⚪🔵🔴 RU сайты # Списки набитые вручную (смотрите выше в rule-providers)
+
+  # geosite-ru включает в себя и собирается автоматически тут (https://github.com/Davoyan/mihomo-rule-sets) -
+  # Подробнее о том, из чего формируются списки, читайте в readme https://github.com/Davoyan/mihomo-rule-sets
+  - RULE-SET,geosite-ru,⚪🔵🔴 RU сайты
+
+  # geo-ip-for-ru (https://github.com/Davoyan/mihomo-rule-sets/tree/main/ip-for-ru/lists)
+  # Подробнее о том, из чего формируются списки, читайте в readme https://github.com/Davoyan/mihomo-rule-sets
+  - RULE-SET,geoip-for-ru,⚪🔵🔴 RU сайты
+
+  # ▶️ YouTube
+  - RULE-SET,youtube,▶️ YouTube
+  - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
 
   # ➤ Telegram
   - RULE-SET,telegram-ips,➤ Telegram
@@ -532,17 +542,6 @@ rules:
   # ➤ Whatsapp
   - RULE-SET,whatsapp-domains,➤ Whatsapp
   - PROCESS-NAME-REGEX,(?i).*whatsapp.*,➤ Whatsapp
-  
-  # ⚪🔵🔴 RU сайты
-  - RULE-SET,ru-inline,⚪🔵🔴 RU сайты # Списки набитые вручную (смотрите выше в rule-providers)
-
-  # geosite-ru включает в себя и собирается автоматически тут (https://github.com/Davoyan/mihomo-rule-sets) -
-  # Подробнее о том, из чего формируются списки, читайте в readme https://github.com/Davoyan/mihomo-rule-sets
-  - RULE-SET,geosite-ru,⚪🔵🔴 RU сайты
-
-  # geo-ip-for-ru (https://github.com/Davoyan/mihomo-rule-sets/tree/main/ip-for-ru/lists)
-  # Подробнее о том, из чего формируются списки, читайте в readme https://github.com/Davoyan/mihomo-rule-sets
-  - RULE-SET,geoip-for-ru,⚪🔵🔴 RU сайты
 
   # 🚫 Недоступные сайты
   - RULE-SET,category-porn,🚫 Недоступные сайты # Опционально
