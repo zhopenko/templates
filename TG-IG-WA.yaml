@@ -387,9 +387,6 @@ rules:
   - RULE-SET,geoip-private,DIRECT,no-resolve
   - RULE-SET,geosite-private,DIRECT
 
-  #YouTube в DIRECT
-  - RULE-SET,youtube,DIRECT
-
   # Блокировка рекламы (опционально)
   - RULE-SET,oisd_big,REJECT # Списки скомпилированные Legiz
 
@@ -405,6 +402,20 @@ rules:
   - RULE-SET,quic,REJECT
 
   # -----
+
+  # ⚪🔵🔴 RU сайты
+  - RULE-SET,ru-inline,⚪🔵🔴 RU сайты # Списки набитые вручную (смотрите выше в rule-providers)
+
+  # geosite-ru включает в себя и собирается автоматически тут (https://github.com/Davoyan/mihomo-rule-sets) -
+  # Подробнее о том, из чего формируются списки, читайте в readme https://github.com/Davoyan/mihomo-rule-sets
+  - RULE-SET,geosite-ru,⚪🔵🔴 RU сайты
+
+  # geo-ip-for-ru (https://github.com/Davoyan/mihomo-rule-sets/tree/main/ip-for-ru/lists)
+  # Подробнее о том, из чего формируются списки, читайте в readme https://github.com/Davoyan/mihomo-rule-sets
+  - RULE-SET,geoip-for-ru,⚪🔵🔴 RU сайты
+
+  #YouTube в DIRECT
+  - RULE-SET,youtube,DIRECT
 
   # ➤ Telegram
   - RULE-SET,telegram-ips,➤ Telegram
@@ -428,17 +439,6 @@ rules:
   # 🚫 Недоступные сайты
   - RULE-SET,ru-inside,🚫 Недоступные сайты # ITDog списки доменов недоступные из РФ
   - RULE-SET,refilter_domains,🚫 Недоступные сайты # Re:Filter списки доменов недоступные из РФ
-
-  # ⚪🔵🔴 RU сайты
-  - RULE-SET,ru-inline,⚪🔵🔴 RU сайты # Списки набитые вручную (смотрите выше в rule-providers)
-
-  # geosite-ru включает в себя и собирается автоматически тут (https://github.com/Davoyan/mihomo-rule-sets) -
-  # Подробнее о том, из чего формируются списки, читайте в readme https://github.com/Davoyan/mihomo-rule-sets
-  - RULE-SET,geosite-ru,⚪🔵🔴 RU сайты
-
-  # geo-ip-for-ru (https://github.com/Davoyan/mihomo-rule-sets/tree/main/ip-for-ru/lists)
-  # Подробнее о том, из чего формируются списки, читайте в readme https://github.com/Davoyan/mihomo-rule-sets
-  - RULE-SET,geoip-for-ru,⚪🔵🔴 RU сайты
 
   # Остальное в DIRECT
   - MATCH,DIRECT
