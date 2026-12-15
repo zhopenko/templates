@@ -255,6 +255,7 @@ rule-providers:
     payload:
       - DOMAIN-SUFFIX,app-analytics-services.com
       - DOMAIN-SUFFIX,icloud.com
+      - DOMAIN-SUFFIX,apple.com
       - DOMAIN-SUFFIX,google.com
       - DOMAIN-SUFFIX,2ip.ru
       - DOMAIN-SUFFIX,yastatic.net
