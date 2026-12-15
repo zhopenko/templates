@@ -351,6 +351,7 @@ rule-providers:
     payload:
       - DOMAIN-SUFFIX,google.com
       - DOMAIN-SUFFIX,icloud.com
+      - DOMAIN-SUFFIX,apple.com
       - DOMAIN-KEYWORD,avito
       - DOMAIN-KEYWORD,miradres
       - DOMAIN-KEYWORD,premier
