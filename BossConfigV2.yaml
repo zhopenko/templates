@@ -232,14 +232,14 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/re-filter/domain-rule.mrs
     path: ./rule-sets/refilter.mrs
-  ru-inside:
-    type: http
-    proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: classical
-    format: text
-    url: https://raw.githubusercontent.com/itdoginfo/allow-domains/main/Russia/inside-clashx.lst
-    path: ./rule-sets/ru-inside.lst
+  #ru-inside:
+  #  type: http
+  #  proxy: 🚫 Недоступные сайты
+  #  interval: 86400
+  #  behavior: classical
+  #  format: text
+  #  url: https://raw.githubusercontent.com/itdoginfo/allow-domains/main/Russia/inside-clashx.lst
+  #  path: ./rule-sets/ru-inside.lst
   ru-inline-banned:
     type: inline
     payload:
@@ -265,32 +265,6 @@ rule-providers:
   ru-inline:
     type: inline
     payload:
-      - DOMAIN-SUFFIX,app-analytics-services.com
-      - DOMAIN-SUFFIX,icloud.com
-      - DOMAIN-SUFFIX,apple.com
-      - DOMAIN-SUFFIX,google.com
-      - DOMAIN-SUFFIX,2ip.ru
-      - DOMAIN-SUFFIX,yastatic.net
-      - DOMAIN-SUFFIX,yandex.net
-      - DOMAIN-SUFFIX,yandex.kz
-      - DOMAIN-SUFFIX,yandex.com
-      - DOMAIN-SUFFIX,yadi.sk
-      - DOMAIN-SUFFIX,mycdn.me
-      - DOMAIN-SUFFIX,jivosite.com
-      - DOMAIN-SUFFIX,vk.com
-      - DOMAIN-SUFFIX,avira.com
-      - DOMAIN-SUFFIX,ru
-      - DOMAIN-SUFFIX,su
-      - DOMAIN-SUFFIX,by
-      - DOMAIN-SUFFIX,ru.com
-      - DOMAIN-SUFFIX,ru.net
-      - DOMAIN-SUFFIX,kudago.com
-      - DOMAIN-SUFFIX,kinescope.io
-      - DOMAIN-SUFFIX,redheadsound.studio
-      - DOMAIN-SUFFIX,plplayer.online
-      - DOMAIN-SUFFIX,lomont.site
-      - DOMAIN-SUFFIX,remanga.org
-      - DOMAIN-SUFFIX,shopstory.live
       - DOMAIN-KEYWORD,avito
       - DOMAIN-KEYWORD,miradres
       - DOMAIN-KEYWORD,premier
@@ -313,6 +287,14 @@ rule-providers:
       - DOMAIN-KEYWORD,wildberries
       - DOMAIN-KEYWORD,aliexpress
     behavior: classical
+  bosslist:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/zhopenko/templates/refs/heads/main/lists/bosslist.lst
+    path: ./rule-sets/bosslist.lst 
   ru-apps:
     type: http
     proxy: 🚫 Недоступные сайты
@@ -324,23 +306,13 @@ rule-providers:
   # -----конец списка РУ-сайты в директ------
   # -----------сервисы-----------------------
   youtube:
-    type: inline
-    payload:
-      - DOMAIN-SUFFIX,youtube.com
-      - DOMAIN-SUFFIX,youtu.be
-      - DOMAIN-SUFFIX,googleapis.com
-      - DOMAIN-SUFFIX,googlevideo.com
-      - DOMAIN-SUFFIX,ytimg.com
-      - DOMAIN-SUFFIX,yt3.ggpht.com
-      - DOMAIN-SUFFIX,yt3.googleusercontent.com
-      - DOMAIN-SUFFIX,yt4.ggpht.com
-      - DOMAIN-SUFFIX,yt4.googleusercontent.com
-      - DOMAIN-SUFFIX,gvt1.com
-      - DOMAIN-SUFFIX,gstatic.com
-      - DOMAIN-SUFFIX,youtube-ui.l.google.com
-      - DOMAIN-SUFFIX,ytimg.l.google.com
-      - DOMAIN-SUFFIX,ytstatic.l.google.com
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
     behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/zhopenko/templates/refs/heads/main/lists/youtube.lst
+    path: ./rule-sets/youtube.lst
   telegram-ips:
     type: http
     proxy: 🚫 Недоступные сайты
@@ -528,6 +500,7 @@ rules:
   # -----
 
   # ⚪🔵🔴 RU сайты
+  - RULE-SET,bosslist,⚪🔵🔴 RU сайты
   - RULE-SET,ru-inline,⚪🔵🔴 RU сайты # Списки набитые вручную (смотрите выше в rule-providers)
 
   # geosite-ru включает в себя и собирается автоматически тут (https://github.com/Davoyan/mihomo-rule-sets) -
@@ -566,7 +539,7 @@ rules:
   - RULE-SET,category-porn,🚫 Недоступные сайты # Опционально
   - RULE-SET,ai,🚫 Недоступные сайты # Нейросети
   - RULE-SET,speedtest-net,🚫 Недоступные сайты # speedtest.net
-  - RULE-SET,ru-inside,🚫 Недоступные сайты # ITDog списки доменов недоступные из РФ
+  #- RULE-SET,ru-inside,🚫 Недоступные сайты # ITDog списки доменов недоступные из РФ
   - RULE-SET,refilter_domains,🚫 Недоступные сайты # Re:Filter списки доменов недоступные из РФ
   - RULE-SET,ru-inline-banned,🚫 Недоступные сайты # Домены набитые вручную (смотрите выше)
 
