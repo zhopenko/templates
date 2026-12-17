@@ -232,19 +232,14 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/re-filter/domain-rule.mrs
     path: ./rule-sets/refilter.mrs
-  #ru-inside:
-  #  type: http
-  #  proxy: 🚫 Недоступные сайты
-  #  interval: 86400
-  #  behavior: classical
-  #  format: text
-  #  url: https://raw.githubusercontent.com/itdoginfo/allow-domains/main/Russia/inside-clashx.lst
-  #  path: ./rule-sets/ru-inside.lst
-  ru-inline-banned:
-    type: inline
-    payload:
-      - DOMAIN-SUFFIX,4pda.to
+  bossdacha:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
     behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/zhopenko/templates/refs/heads/main/lists/dacha.lst
+    path: ./rule-sets/bossdacha.lst 
   # ---------РУ-сайты в директ-------------
   geosite-ru:
     type: http
@@ -287,14 +282,14 @@ rule-providers:
       - DOMAIN-KEYWORD,wildberries
       - DOMAIN-KEYWORD,aliexpress
     behavior: classical
-  bosslist:
+  bossdirect:
     type: http
     proxy: 🚫 Недоступные сайты
     interval: 86400
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/zhopenko/templates/refs/heads/main/lists/bosslist.lst
-    path: ./rule-sets/bosslist.lst 
+    url: https://raw.githubusercontent.com/zhopenko/templates/refs/heads/main/lists/direct.lst
+    path: ./rule-sets/bossdirect.lst 
   ru-apps:
     type: http
     proxy: 🚫 Недоступные сайты
@@ -500,7 +495,7 @@ rules:
   # -----
 
   # ⚪🔵🔴 RU сайты
-  - RULE-SET,bosslist,⚪🔵🔴 RU сайты
+  - RULE-SET,bossdirect,⚪🔵🔴 RU сайты
   - RULE-SET,ru-inline,⚪🔵🔴 RU сайты # Списки набитые вручную (смотрите выше в rule-providers)
 
   # geosite-ru включает в себя и собирается автоматически тут (https://github.com/Davoyan/mihomo-rule-sets) -
@@ -539,9 +534,8 @@ rules:
   - RULE-SET,category-porn,🚫 Недоступные сайты # Опционально
   - RULE-SET,ai,🚫 Недоступные сайты # Нейросети
   - RULE-SET,speedtest-net,🚫 Недоступные сайты # speedtest.net
-  #- RULE-SET,ru-inside,🚫 Недоступные сайты # ITDog списки доменов недоступные из РФ
   - RULE-SET,refilter_domains,🚫 Недоступные сайты # Re:Filter списки доменов недоступные из РФ
-  - RULE-SET,ru-inline-banned,🚫 Недоступные сайты # Домены набитые вручную (смотрите выше)
+  - RULE-SET,bossdacha,🚫 Недоступные сайты
 
   # 🌍 Остальные сайты
   - MATCH,🌍 Остальные сайты
