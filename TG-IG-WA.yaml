@@ -126,7 +126,7 @@ dns:
       - https://9.9.9.9/dns-query#📷 Instagram
     # DNS для RU сайтов, DNS запросы будут через DNS указанные в direct-nameserver, если конечные ресурсы попадают в DIRECT.
     # Если вы добавите в селектор "⚪🔵🔴 RU сайты" какой-то прокси, то DNS запросы будут идти через указанные тут DNS сервера через этот прокси.
-    rule-set:ru-inline,geosite-ru:
+    rule-set:ru-inline,geosite-ru,bossdirect:
       - https://1.1.1.1/dns-query#⚪🔵🔴 RU сайты
       - https://9.9.9.9/dns-query#⚪🔵🔴 RU сайты
 
@@ -204,6 +204,14 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/Davoyan/mihomo-rule-sets/main/rules/category-ru.mrs
     path: ./rule-sets/geosite-ru.mrs
+  bossdacha:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/zhopenko/templates/refs/heads/main/lists/dacha.lst
+    path: ./rule-sets/bossdacha.lst 
   geoip-for-ru:
     type: http
     proxy: 🚫 Недоступные сайты
@@ -316,14 +324,6 @@ rule-providers:
     format: yaml
     url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/other/ru-app-list.yaml
     path: ./rule-sets/ru-apps.yaml
-  ru-inside:
-    type: http
-    proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: classical
-    format: text
-    url: https://raw.githubusercontent.com/itdoginfo/allow-domains/main/Russia/inside-clashx.lst
-    path: ./rule-sets/ru-inside.lst
   geoip-private:
     type: inline
     behavior: classical
@@ -349,9 +349,6 @@ rule-providers:
   ru-inline:
     type: inline
     payload:
-      - DOMAIN-SUFFIX,google.com
-      - DOMAIN-SUFFIX,icloud.com
-      - DOMAIN-SUFFIX,apple.com
       - DOMAIN-KEYWORD,avito
       - DOMAIN-KEYWORD,miradres
       - DOMAIN-KEYWORD,premier
@@ -374,6 +371,14 @@ rule-providers:
       - DOMAIN-KEYWORD,wildberries
       - DOMAIN-KEYWORD,aliexpress
     behavior: classical
+  bossdirect:
+    type: http
+    proxy: 🚫 Недоступные сайты
+    interval: 86400
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/zhopenko/templates/refs/heads/main/lists/direct.lst
+    path: ./rule-sets/bossdirect.lst 
   quic:
     type: inline
     behavior: classical
@@ -405,6 +410,7 @@ rules:
   # -----
 
   # ⚪🔵🔴 RU сайты
+  - RULE-SET,bossdirect,⚪🔵🔴 RU сайты
   - RULE-SET,ru-inline,⚪🔵🔴 RU сайты # Списки набитые вручную (смотрите выше в rule-providers)
 
   # geosite-ru включает в себя и собирается автоматически тут (https://github.com/Davoyan/mihomo-rule-sets) -
@@ -438,7 +444,7 @@ rules:
   - PROCESS-NAME-REGEX,(?i).*instagram.*,📷 Instagram
 
   # 🚫 Недоступные сайты
-  - RULE-SET,ru-inside,🚫 Недоступные сайты # ITDog списки доменов недоступные из РФ
+  - RULE-SET,bossdacha,🚫 Недоступные сайты
   - RULE-SET,refilter_domains,🚫 Недоступные сайты # Re:Filter списки доменов недоступные из РФ
 
   # Остальное в DIRECT
