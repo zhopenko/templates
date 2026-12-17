@@ -485,6 +485,8 @@ rules:
   # Локальную сеть в директ
   - IP-CIDR,192.168.1.0/24,▶️ YouTube,no-resolve # локалка роутера через WG
   - IP-CIDR,10.178.178.0/24,▶️ YouTube,no-resolve # ZT через WG
+  - IP-CIDR,192.168.178.0/24,▶️ YouTube,no-resolve
+  - IP-CIDR,192.168.5.0/24,▶️ YouTube,no-resolve
   - RULE-SET,geoip-private,DIRECT,no-resolve
   - RULE-SET,geosite-private,DIRECT
 
