@@ -145,6 +145,7 @@ proxy-groups:
     icon: https://cdn.jsdelivr.net/gh/remnawave/templates@main/icons/Blocked.png
     type: select
     proxies:
+      - ⚡️ Самый быстрый сервер
       - 🎲 Любой доступный сервер
       - 🇷🇺 Без VPN # Опционально
 
@@ -207,6 +208,17 @@ proxy-groups:
       shuffle-proxies-order: true
     url: "https://www.gstatic.com/generate_204"
     interval: 300
+    hidden: true
+    lazy: true
+
+  - name: ⚡️ Самый быстрый сервер
+    type: url-test
+    exclude-filter: "netcraze.link"
+    remnawave: # Кастомное поле используемое только в Remnawave
+      include-proxies: true
+    url: "https://www.gstatic.com/generate_204"
+    interval: 300
+    tolerance: 30
     hidden: true
     lazy: true
 
