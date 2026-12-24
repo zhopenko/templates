@@ -531,11 +531,11 @@ rules:
   - PROCESS-NAME-REGEX,(?i).*whatsapp.*,➤ Whatsapp
 
   # 🚫 Недоступные сайты
+  - RULE-SET,bossdacha,🚫 Недоступные сайты
   - RULE-SET,category-porn,🚫 Недоступные сайты # Опционально
   - RULE-SET,ai,🚫 Недоступные сайты # Нейросети
   - RULE-SET,speedtest-net,🚫 Недоступные сайты # speedtest.net
   - RULE-SET,refilter_domains,🚫 Недоступные сайты # Re:Filter списки доменов недоступные из РФ
-  - RULE-SET,bossdacha,🚫 Недоступные сайты
 
   # 🌍 Остальные сайты
   - MATCH,🌍 Остальные сайты
