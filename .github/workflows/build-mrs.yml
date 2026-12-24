@@ -1,0 +1,65 @@
+name: Build MRS from lists
+
+on:
+push:
+branches: [ main ]
+paths:
+- 'lists/*.lst'
+- '.github/workflows/build-mrs.yml'
+workflow_dispatch:
+
+permissions:
+contents: write
+
+jobs:
+build:
+runs-on: ubuntu-latest
+steps:
+- name: Checkout repository
+uses: actions/checkout@v4
+```  - name: Download Mihomo
+    run: |
+      TAG=$(curl -s https://github.com | grep -oP '"tag_name": "\K[^"]+')
+      curl -sL "https://github.com{TAG}/mihomo-linux-amd64-${TAG}.gz" -o mihomo.gz
+      gunzip -f mihomo.gz
+      chmod +x mihomo
+
+  - name: Convert .lst files to .mrs
+    run: |
+      mkdir -p tmp mrs
+
+      for file in lists/*.lst; do
+        name=$(basename "$file" .lst)
+
+        # Убираем пустые строки, комментарии (#, //, ;) и пробелы
+        sed -E 's/#.*//; s|//.*||; s/;.*//; s/^[[:space:]]+//; s/[[:space:]]+￼' > "tmp/${name}_clean.txt"
+
+        # Выделяем IPv4/IPv6 CIDR и одиночные IP
+        grep -E '^([0-9]{1,3}\.){3}[0-9]{1,3}(/[0-9]{1,2})?￼{name}_clean.txt" > "tmp/${name}_ip.txt" || true
+
+        # Всё остальное считаем доменами; убираем префиксы DOMAIN-SUFFIX,/DOMAIN,/+. и приводим к формату .domain.com
+        grep -Ev '^([0-9]{1,3}\.){3}[0-9]{1,3}(/[0-9]{1,2})?￼{name}_clean.txt" \
+          | sed -E 's/^(DOMAIN-SUFFIX|DOMAIN|HOST-SUFFIX|HOST),//i; s/^\+\././' > "tmp/${name}_domain.txt" || true
+
+        # Конвертируем домены, если файл не пустой
+        if [ -s "tmp/${name}_domain.txt" ]; then
+          ./mihomo convert-ruleset domain text "tmp/￼{name}.mrs"
+          echo "Built mrs/${name}.mrs (domain)"
+        fi
+
+        # Конвертируем IP, если файл не пустой
+        if [ -s "tmp/${name}_ip.txt" ]; then
+          ./mihomo convert-ruleset ipcidr text "tmp/￼{name}-ip.mrs"
+          echo "Built mrs/${name}-ip.mrs (ipcidr)"
+        fi
+      done
+
+  - name: Commit and push .mrs files
+    run: |
+      git config user.name "github-actions[bot]"
+      git config user.email "41898282+github-actions[bot]@github.com"
+      git add mrs/*.mrs
+      if ! git diff --staged --quiet; then
+        git commit -m "chore: build mrs rulesets"
+        git push
+      fi
