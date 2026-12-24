@@ -236,8 +236,8 @@ rule-providers:
     type: http
     proxy: 🚫 Недоступные сайты
     interval: 86400
-    behavior: classical
-    format: text
+    behavior: domain
+    format: mrs
     url: https://raw.githubusercontent.com/zhopenko/templates/main/mrs/dacha.mrs
     path: ./rule-sets/dacha.mrs
   # ---------РУ-сайты в директ-------------
@@ -286,8 +286,8 @@ rule-providers:
     type: http
     proxy: 🚫 Недоступные сайты
     interval: 86400
-    behavior: classical
-    format: text
+    behavior: domain
+    format: mrs
     url: https://raw.githubusercontent.com/zhopenko/templates/main/mrs/direct.mrs
     path: ./rule-sets/direct.mrs
   ru-apps:
@@ -304,8 +304,8 @@ rule-providers:
     type: http
     proxy: 🚫 Недоступные сайты
     interval: 86400
-    behavior: classical
-    format: text
+    behavior: domain
+    format: mrs
     url: https://raw.githubusercontent.com/zhopenko/templates/main/mrs/youtube.mrs
     path: ./rule-sets/youtube.mrs
   telegram-ips:
