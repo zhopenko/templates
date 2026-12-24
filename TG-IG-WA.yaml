@@ -207,11 +207,11 @@ rule-providers:
   bossdacha:
     type: http
     proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: classical
-    format: text
-    url: https://raw.githubusercontent.com/zhopenko/templates/refs/heads/main/lists/dacha.lst
-    path: ./rule-sets/bossdacha.lst 
+    interval: 21600
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/zhopenko/templates/main/mrs/bossdacha.mrs
+    path: ./rule-sets/bossdacha.mrs
   geoip-for-ru:
     type: http
     proxy: 🚫 Недоступные сайты
@@ -374,11 +374,11 @@ rule-providers:
   bossdirect:
     type: http
     proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: classical
-    format: text
-    url: https://raw.githubusercontent.com/zhopenko/templates/refs/heads/main/lists/direct.lst
-    path: ./rule-sets/bossdirect.lst 
+    interval: 21600
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/zhopenko/templates/main/mrs/bossdirect.mrs
+    path: ./rule-sets/bossdirect.mrs
   quic:
     type: inline
     behavior: classical
