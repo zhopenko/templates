@@ -238,8 +238,8 @@ rule-providers:
     interval: 86400
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/zhopenko/templates/main/mrs/dacha.mrs
-    path: ./rule-sets/dacha.mrs
+    url: https://raw.githubusercontent.com/zhopenko/templates/main/mrs/bossdacha.mrs
+    path: ./rule-sets/bossdacha.mrs
   # ---------РУ-сайты в директ-------------
   geosite-ru:
     type: http
@@ -288,8 +288,8 @@ rule-providers:
     interval: 86400
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/zhopenko/templates/main/mrs/direct.mrs
-    path: ./rule-sets/direct.mrs
+    url: https://raw.githubusercontent.com/zhopenko/templates/main/mrs/bossdirect.mrs
+    path: ./rule-sets/bossdirect.mrs
   ru-apps:
     type: http
     proxy: 🚫 Недоступные сайты
