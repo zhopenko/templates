@@ -20,8 +20,11 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Download Mihomo binary
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          LATEST_URL=$(curl -s https://github.com | grep "browser_download_url.*mihomo-linux-amd64-v3-.*\.gz" | cut -d '"' -f 4 | head -n 1)
+          LATEST_URL=$(curl -s -H "Authorization: Bearer $GH_TOKEN" https://github.com | grep -oE 'https://[^"]+mihomo-linux-amd64-v3-[^"]+\.gz' | head -n 1)
+          echo "Downloading: $LATEST_URL"
           wget -qO mihomo.gz "$LATEST_URL"
           gunzip mihomo.gz
           chmod +x mihomo
