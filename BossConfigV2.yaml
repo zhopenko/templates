@@ -510,7 +510,7 @@ rules:
   - RULE-SET,youtube,▶️ YouTube
   - PROCESS-NAME-REGEX,(?i).*youtube.*,▶️ YouTube
   - DOMAIN-SUFFIX,join.digtp.com,▶️ YouTube #IVA ЦТиП через WG
-  - IP-CIDR,91.199.244.38/32,no-resolve,▶️ YouTube #IVA ЦТиП через WG
+  - IP-CIDR,91.199.244.38/32,▶️ YouTube,no-resolve #IVA ЦТиП через WG
 
   # ➤ Telegram
   - RULE-SET,telegram-ips,➤ Telegram
