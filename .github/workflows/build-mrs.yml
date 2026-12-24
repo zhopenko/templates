@@ -1,65 +1,46 @@
-name: Build MRS from lists
+name: Build Mihomo MRS Rulesets
 
 on:
-push:
-branches: [ main ]
-paths:
-- 'lists/*.lst'
-- '.github/workflows/build-mrs.yml'
-workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'lists/**'
+      - '.github/workflows/build-mrs.yml'
+  workflow_dispatch: # Позволяет запускать сборку вручную
 
 permissions:
-contents: write
+  contents: write # Нужно для коммита готовых .mrs обратно в репозиторий
 
 jobs:
-build:
-runs-on: ubuntu-latest
-steps:
-- name: Checkout repository
-uses: actions/checkout@v4
-```  - name: Download Mihomo
-    run: |
-      TAG=$(curl -s https://github.com | grep -oP '"tag_name": "\K[^"]+')
-      curl -sL "https://github.com{TAG}/mihomo-linux-amd64-${TAG}.gz" -o mihomo.gz
-      gunzip -f mihomo.gz
-      chmod +x mihomo
+  convert:
+    runs-on: ubuntu-latest
 
-  - name: Convert .lst files to .mrs
-    run: |
-      mkdir -p tmp mrs
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      for file in lists/*.lst; do
-        name=$(basename "$file" .lst)
+      - name: Download Mihomo binary
+        run: |
+          LATEST_URL=$(curl -s https://github.com | grep "browser_download_url.*mihomo-linux-amd64-v3-.*\.gz" | cut -d '"' -f 4 | head -n 1)
+          wget -qO mihomo.gz "$LATEST_URL"
+          gunzip mihomo.gz
+          chmod +x mihomo
+          sudo mv mihomo /usr/local/bin/mihomo
 
-        # Убираем пустые строки, комментарии (#, //, ;) и пробелы
-        sed -E 's/#.*//; s|//.*||; s/;.*//; s/^[[:space:]]+//; s/[[:space:]]+￼' > "tmp/${name}_clean.txt"
+      - name: Convert .lst to .mrs
+        run: |
+          mkdir -p mrs
+          for file in lists/*.lst; do
+            filename=$(basename "$file" .lst)
+            # Очищаем от пустых строк и комментариев во временный файл
+            grep -vE '^\s*#|^\s*$' "$file" > "/tmp/${filename}.txt"
+            # Конвертируем (замените domain на ipcidr, если список состоит из IP)
+            mihomo convert-ruleset domain text "/tmp/${filename}.txt" "mrs/${filename}.mrs"
+          done
 
-        # Выделяем IPv4/IPv6 CIDR и одиночные IP
-        grep -E '^([0-9]{1,3}\.){3}[0-9]{1,3}(/[0-9]{1,2})?￼{name}_clean.txt" > "tmp/${name}_ip.txt" || true
-
-        # Всё остальное считаем доменами; убираем префиксы DOMAIN-SUFFIX,/DOMAIN,/+. и приводим к формату .domain.com
-        grep -Ev '^([0-9]{1,3}\.){3}[0-9]{1,3}(/[0-9]{1,2})?￼{name}_clean.txt" \
-          | sed -E 's/^(DOMAIN-SUFFIX|DOMAIN|HOST-SUFFIX|HOST),//i; s/^\+\././' > "tmp/${name}_domain.txt" || true
-
-        # Конвертируем домены, если файл не пустой
-        if [ -s "tmp/${name}_domain.txt" ]; then
-          ./mihomo convert-ruleset domain text "tmp/￼{name}.mrs"
-          echo "Built mrs/${name}.mrs (domain)"
-        fi
-
-        # Конвертируем IP, если файл не пустой
-        if [ -s "tmp/${name}_ip.txt" ]; then
-          ./mihomo convert-ruleset ipcidr text "tmp/￼{name}-ip.mrs"
-          echo "Built mrs/${name}-ip.mrs (ipcidr)"
-        fi
-      done
-
-  - name: Commit and push .mrs files
-    run: |
-      git config user.name "github-actions[bot]"
-      git config user.email "41898282+github-actions[bot]@github.com"
-      git add mrs/*.mrs
-      if ! git diff --staged --quiet; then
-        git commit -m "chore: build mrs rulesets"
-        git push
-      fi
+      - name: Commit and push .mrs files
+        run: |
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add mrs/*.mrs
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update .mrs rulesets" && git push)
