@@ -235,11 +235,11 @@ rule-providers:
   bossdacha:
     type: http
     proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: classical
-    format: text
-    url: https://raw.githubusercontent.com/zhopenko/templates/refs/heads/main/lists/dacha.lst
-    path: ./rule-sets/bossdacha.lst
+    interval: 21600
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/zhopenko/templates/main/mrs/bossdacha.mrs
+    path: ./rule-sets/bossdacha.mrs
   # ---------РУ-сайты в директ-------------
   geosite-ru:
     type: http
@@ -285,11 +285,11 @@ rule-providers:
   bossdirect:
     type: http
     proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: classical
-    format: text
-    url: https://raw.githubusercontent.com/zhopenko/templates/refs/heads/main/lists/direct.lst
-    path: ./rule-sets/bossdirect.lst 
+    interval: 21600
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/zhopenko/templates/main/mrs/bossdirect.mrs
+    path: ./rule-sets/bossdirect.mrs
   ru-apps:
     type: http
     proxy: 🚫 Недоступные сайты
@@ -303,11 +303,11 @@ rule-providers:
   youtube:
     type: http
     proxy: 🚫 Недоступные сайты
-    interval: 86400
-    behavior: classical
-    format: text
-    url: https://raw.githubusercontent.com/zhopenko/templates/refs/heads/main/lists/youtube.lst
-    path: ./rule-sets/youtube.lst
+    interval: 21600
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/zhopenko/templates/main/mrs/youtube.mrs
+    path: ./rule-sets/youtube.mrs
   telegram-ips:
     type: http
     proxy: 🚫 Недоступные сайты
@@ -525,11 +525,11 @@ rules:
   - PROCESS-NAME-REGEX,(?i).*whatsapp.*,➤ Whatsapp
 
   # 🚫 Недоступные сайты
+  - RULE-SET,bossdacha,🚫 Недоступные сайты
   - RULE-SET,category-porn,🚫 Недоступные сайты # Опционально
   - RULE-SET,ai,🚫 Недоступные сайты # Нейросети
   - RULE-SET,speedtest-net,🚫 Недоступные сайты # speedtest.net
   - RULE-SET,refilter_domains,🚫 Недоступные сайты # Re:Filter списки доменов недоступные из РФ
-  - RULE-SET,bossdacha,🚫 Недоступные сайты
 
   # 🌍 Остальные сайты
   - MATCH,🌍 Остальные сайты
