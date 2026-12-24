@@ -238,8 +238,8 @@ rule-providers:
     interval: 86400
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/zhopenko/templates/refs/heads/main/lists/dacha.lst
-    path: ./rule-sets/bossdacha.lst 
+    url: https://raw.githubusercontent.com/zhopenko/templates/main/mrs/dacha.mrs
+    path: ./rule-sets/dacha.mrs
   # ---------РУ-сайты в директ-------------
   geosite-ru:
     type: http
@@ -288,8 +288,8 @@ rule-providers:
     interval: 86400
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/zhopenko/templates/refs/heads/main/lists/direct.lst
-    path: ./rule-sets/bossdirect.lst 
+    url: https://raw.githubusercontent.com/zhopenko/templates/main/mrs/direct.mrs
+    path: ./rule-sets/direct.mrs
   ru-apps:
     type: http
     proxy: 🚫 Недоступные сайты
@@ -306,8 +306,8 @@ rule-providers:
     interval: 86400
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/zhopenko/templates/refs/heads/main/lists/youtube.lst
-    path: ./rule-sets/youtube.lst
+    url: https://raw.githubusercontent.com/zhopenko/templates/main/mrs/youtube.mrs
+    path: ./rule-sets/youtube.mrs
   telegram-ips:
     type: http
     proxy: 🚫 Недоступные сайты
