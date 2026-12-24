@@ -235,7 +235,7 @@ rule-providers:
   bossdacha:
     type: http
     proxy: 🚫 Недоступные сайты
-    interval: 86400
+    interval: 21600
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/zhopenko/templates/main/mrs/bossdacha.mrs
@@ -285,7 +285,7 @@ rule-providers:
   bossdirect:
     type: http
     proxy: 🚫 Недоступные сайты
-    interval: 60
+    interval: 21600
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/zhopenko/templates/main/mrs/bossdirect.mrs
@@ -303,7 +303,7 @@ rule-providers:
   youtube:
     type: http
     proxy: 🚫 Недоступные сайты
-    interval: 86400
+    interval: 21600
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/zhopenko/templates/main/mrs/youtube.mrs
