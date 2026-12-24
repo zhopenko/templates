@@ -23,7 +23,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release download --repo MetaCubeX/mihomo --pattern "mihomo-linux-amd64-v3-*.gz" -O mihomo.gz
+          gh release download --repo MetaCubeX/mihomo --pattern "mihomo-linux-amd64-v3-v*.gz" -O mihomo.gz
           gunzip mihomo.gz
           chmod +x mihomo
           sudo mv mihomo /usr/local/bin/mihomo
