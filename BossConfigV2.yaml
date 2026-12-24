@@ -285,7 +285,7 @@ rule-providers:
   bossdirect:
     type: http
     proxy: 🚫 Недоступные сайты
-    interval: 86400
+    interval: 60
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/zhopenko/templates/main/mrs/bossdirect.mrs
